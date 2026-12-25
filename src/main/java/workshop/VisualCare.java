@@ -30,6 +30,7 @@ final class VisualCare {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e)->{
             var player=e.getEntity();
             if(player==null||!(e.getItemStack().getItem() instanceof Supply med))return;
+            if(med.id==Supply.CREATIVE_FULL)return;
             int[] cfg=HealthNet.display,d=HealthNet.body;
             boolean specialist=MedicalGear.full(player)==10;
             float factor=specialist?1+cfg[127]*.01f:1;

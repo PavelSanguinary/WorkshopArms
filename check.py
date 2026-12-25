@@ -37,8 +37,10 @@ for _ in rows:
 assert available==items,items-available
 print(len(rows),'production jobs verified')
 recipes=set()
+assert 'creative_regenerator' in items
+assert d+'recipe/creative_regenerator.json' not in z.namelist()
 for s in items:
- if s.startswith('gun') or s in ('melee','night_optics','jetpack') or s in made:continue
+ if s.startswith('gun') or s in ('melee','night_optics','jetpack','creative_regenerator') or s in made:continue
  obj=get(d+'recipe/'+s+'.json')
  assert obj['result']['id']=='workshoparms:'+s
  key=tuple(sorted(x['item'] for x in obj['ingredients']))

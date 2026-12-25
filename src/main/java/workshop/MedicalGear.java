@@ -42,6 +42,8 @@ final class MedicalGear extends ArmorItem {
             }
         }
         reg.register(bus);
+        Workshop.PARTS.put("creative_regenerator",Workshop.ITEMS.registerItem("creative_regenerator",
+            p->new Supply(p,Supply.CREATIVE_FULL),new Item.Properties().stacksTo(1)));
         for(int i=-1;i<meds.length;i++){
             final int id=i;String name=i<0?"quickkit":meds[i];
             Workshop.PARTS.put(name,Workshop.ITEMS.registerItem(name,p->new Supply(p,id),new Item.Properties()));

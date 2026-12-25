@@ -7,11 +7,12 @@
 | Регистрация предметов/блоков/вкладок | `Workshop.java`, `MedicalGear.java`, `Factory.java` |
 | Характеристики сборки огнестрела | `Kit.java`, `Gun.java`, `Feed.java` |
 | Выстрелы и попадания | `Gun.java`, `Combat.java`, `Body.java`, `Health.java` |
-| Ближний бой/прочность | `Combat.java`, `Blade.java`, `Wear.java` |
+| Ближний бой/прочность | `Combat.java`, `Blade.java`, `Style.java`, `MeleeSweep.java`, `Wear.java` |
 | Зоны тела/отладка | `Body.java`, `Health.java`, `HitDebug.java`, `HitView.java` |
 | Раны/кровотечение/переломы | `Health.java`, `Trauma.java`, `Prognosis.java` |
+| Перезарядка, модель и HUD | `Feed.java`, `Gun.java`, `Health.java`, `Signal.java`, `Motion.java`, `View.java` |
 | Медицинское меню и сетевые данные | `HealthScreen.java`, `HealthNet.java`, `VisualCare.java` |
-| Медикаменты | `MedicalGear.java`, `Trauma.java`, `Health.java` |
+| Медикаменты | `MedicalGear.java`, `Supply.java`, `Trauma.java`, `Health.java` |
 | Броня/бонусы/3D | `MedicalGear.java`, `Sets.java`, `ArmorShapes.java` |
 | Дополнительная экипировка | `Gear.java`, `GearClient.java`, `EquipmentView.java`, `Harness.java` |
 | Станки и производство | `Factory.java`, `FactoryScreen.java`, `WorkQueue.java`, `Supply.java` |

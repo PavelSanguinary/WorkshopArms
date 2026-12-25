@@ -96,15 +96,17 @@ final class Client {
     }
     static void shoot(Minecraft mc,boolean load){
         var p=mc.player;
-        if(p==null||p.isSpectator()||delay>0||!mc.isWindowActive()||!mc.mouseHandler.isMouseGrabbed())return;
+        if(p==null||p.isSpectator()||delay>0||View.reload>0||!mc.isWindowActive()||!mc.mouseHandler.isMouseGrabbed())return;
         var st=p.getMainHandItem();
         if(!(st.getItem() instanceof Gun g))return;
         var k=Kit.from(st);
         PacketDistributor.sendToServer(new Order(load?1:0,BlockPos.ZERO,View.aim>.75f?1:0,0));
         if(load||(!p.getAbilities().instabuild&&g.rounds(st)==0)){
-            if(g.rounds(st)<k.cap()&&(p.getAbilities().instabuild||p.getInventory().countItem(part(Ammo.key(g.b,Ammo.type(st))))>0))
-                delay=View.total=View.reload=Health.reload(p,k);
-            else delay=8;
+            if(g.rounds(st)<k.cap()&&(p.getAbilities().instabuild||p.getInventory().countItem(part(Ammo.key(g.b,Ammo.type(st))))>0)){
+                // Predict immediately for responsive input; server Signal corrects the duration/start.
+                delay=Math.max(1,Health.reload(p,k));
+                View.beginReload(p,k.code(),delay,p.level().getGameTime());
+            }else delay=8;
             return;
         }
         delay=k.delay();

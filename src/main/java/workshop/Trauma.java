@@ -53,6 +53,32 @@ final class Trauma {
             if(!Files.exists(f)){Files.createDirectories(f.getParent());try(var out=Files.newOutputStream(f)){p.store(out,"Workshop Arms WA - server settings");}}
         }catch(Exception ex){configure(new Properties());System.getLogger("Workshop Arms").log(System.Logger.Level.ERROR,"Cannot load "+f,ex);}
     }
+    static void clear(int[] d){Arrays.fill(d,0);}
+    static void clearZone(int[] d,int z){
+        if(z<0||z>=8)return;
+        Arrays.fill(d,z*STRIDE,(z+1)*STRIDE,0);
+        if(z==0)d[NAUSEA]=d[STRENGTH]=0;
+        for(int i=0;i<8;i++)if(damage(d,i)>0)return;
+        clear(d);
+    }
+    static boolean validEdit(int action,int z,int type,int severity){
+        return action>=0&&action<=3&&z>=0&&z<8&&type>=0&&type<=BLEED&&severity>=1&&severity<=100;
+    }
+    static void editWound(int[] d,int z,int type,int severity){
+        if(!validEdit(0,z,type,severity))return;
+        int a=z*STRIDE;
+        if(type==BLEED){
+            // Bleeding has no severity scalar: use seconds and ensure a supporting cut.
+            d[a+BLEED]=severity;
+            if(damage(d,z)==0)d[a]=severity;
+        }else{
+            d[a+type]=severity;
+        }
+        if(z==0){
+            if(damage(d,0)<35)d[NAUSEA]=d[STRENGTH]=0;
+            else headInjury(d,severity);
+        }
+    }
     static int damage(int[] d,int z){
         int sum=0;for(int i=0;i<7;i++)sum+=d[z*10+i];return Math.min(100,sum);
     }

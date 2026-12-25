@@ -120,7 +120,7 @@ record Blade(int haft,int head,int link,int metal,Item donor,int tail,int gripMo
         ItemStack st=new ItemStack(MELEE.get());
         CustomData.update(DataComponents.CUSTOM_DATA,st,tag->{
             tag.putInt("blade",code());
-            tag.putBoolean("balance35",true);tag.putInt("gripMode",gripMode);
+            tag.putBoolean("balance35",true);tag.putBoolean("balance36",true);tag.putInt("gripMode",gripMode);
             if(donor!=null)tag.putString("donor",BuiltInRegistries.ITEM.getKey(donor).toString());
         });
         st.set(DataComponents.ITEM_NAME,Component.literal(title()+" • ").append(donor==null?Component.literal(NAMES[3][metal]):donor.getDescription()));
@@ -150,7 +150,7 @@ record Blade(int haft,int head,int link,int metal,Item donor,int tail,int gripMo
         // A grip-only edit must preserve the stack, donor and third-party components.
         if(old!=null&&next.grip(0).equals(old.grip(0))){
             CustomData.update(DataComponents.CUSTOM_DATA,st,tag->{
-                tag.putInt("gripMode",mode);tag.remove("balance35");
+                tag.putInt("gripMode",mode);tag.remove("balance35");tag.remove("balance36");
             });
             inv.setChanged();return;
         }
