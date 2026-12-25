@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+version = '3.6.2-WA'
+group = 'workshop'
+base { archivesName = 'WorkshopArms-1.21.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+neoForge {
+    version = '21.1.172'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        workshoparms { sourceSet sourceSets.main }
+    }
+}
+
+sourceSets.test.java.srcDir 'tests'
+['KitChecks','PhysicsChecks','RoundTrip','StrikeChecks','GunPoseChecks','GripChecks','ShotChecks','FeedChecks','TraumaChecks','ArmorChecks','HitChecks','CareChecks'].each { checkClass ->
+    def testRunner = tasks.register("run${checkClass}", JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = "workshop.${checkClass}"
+        enableAssertions = true
+    }
+    tasks.named('check') { dependsOn testRunner }
+}

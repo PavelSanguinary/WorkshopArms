@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "minecraft:bone"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:flint"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:bone_legs",
+  "count": 1
+ }
+}

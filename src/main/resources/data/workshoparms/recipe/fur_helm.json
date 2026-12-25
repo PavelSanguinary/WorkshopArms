@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:rabbit_hide"
+  },
+  {
+   "item": "minecraft:rabbit_hide"
+  },
+  {
+   "item": "minecraft:rabbit_hide"
+  },
+  {
+   "item": "minecraft:rabbit_hide"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:flint"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:fur_helm",
+  "count": 1
+ }
+}

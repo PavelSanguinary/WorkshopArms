@@ -1,0 +1,1021 @@
+{
+ "ammo0": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:ammo0",
+   "count": 16
+  }
+ },
+ "ammo1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:ammo1",
+   "count": 16
+  }
+ },
+ "ammo2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:gunpowder"
+   },
+   {
+    "item": "minecraft:lapis_lazuli"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:ammo2",
+   "count": 16
+  }
+ },
+ "aux1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:redstone"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:glass"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:aux1",
+   "count": 1
+  }
+ },
+ "aux2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:stick"
+   },
+   {
+    "item": "minecraft:stick"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:aux2",
+   "count": 1
+  }
+ },
+ "aux3": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:fire_charge"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:aux3",
+   "count": 1
+  }
+ },
+ "barrel0": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:barrel0",
+   "count": 1
+  }
+ },
+ "barrel1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:barrel1",
+   "count": 1
+  }
+ },
+ "barrel2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lapis_lazuli"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:barrel2",
+   "count": 1
+  }
+ },
+ "frame1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:leather"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame1",
+   "count": 1
+  }
+ },
+ "frame2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame2",
+   "count": 1
+  }
+ },
+ "frame3": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:oak_planks"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame3",
+   "count": 1
+  }
+ },
+ "frame4": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame4",
+   "count": 1
+  }
+ },
+ "frame5": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:green_dye"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame5",
+   "count": 1
+  }
+ },
+ "frame6": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:flint"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame6",
+   "count": 1
+  }
+ },
+ "frame7": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lever"
+   },
+   {
+    "item": "minecraft:iron_block"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:frame7",
+   "count": 1
+  }
+ },
+ "grip1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:stick"
+   },
+   {
+    "item": "minecraft:leather"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:grip1",
+   "count": 1
+  }
+ },
+ "grip2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:stick"
+   },
+   {
+    "item": "minecraft:leather"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:grip2",
+   "count": 1
+  }
+ },
+ "mag00": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag00",
+   "count": 1
+  }
+ },
+ "mag01": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag00"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag01",
+   "count": 1
+  }
+ },
+ "mag02": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag00"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag02",
+   "count": 1
+  }
+ },
+ "mag03": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag01"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag03",
+   "count": 1
+  }
+ },
+ "mag04": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag03"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag04",
+   "count": 1
+  }
+ },
+ "mag05": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag04"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag05",
+   "count": 1
+  }
+ },
+ "mag10": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag10",
+   "count": 1
+  }
+ },
+ "mag11": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag10"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag11",
+   "count": 1
+  }
+ },
+ "mag12": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag10"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag12",
+   "count": 1
+  }
+ },
+ "mag13": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag11"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag13",
+   "count": 1
+  }
+ },
+ "mag14": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag13"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag14",
+   "count": 1
+  }
+ },
+ "mag15": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag14"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag15",
+   "count": 1
+  }
+ },
+ "mag20": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:lapis_lazuli"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag20",
+   "count": 1
+  }
+ },
+ "mag21": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag20"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag21",
+   "count": 1
+  }
+ },
+ "mag22": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag20"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag22",
+   "count": 1
+  }
+ },
+ "mag23": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag21"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag23",
+   "count": 1
+  }
+ },
+ "mag24": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag23"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag24",
+   "count": 1
+  }
+ },
+ "mag25": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:mag24"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:mag25",
+   "count": 1
+  }
+ },
+ "paint1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:paper"
+   },
+   {
+    "item": "minecraft:yellow_dye"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:paint1",
+   "count": 1
+  }
+ },
+ "paint2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:paper"
+   },
+   {
+    "item": "minecraft:green_dye"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:paint2",
+   "count": 1
+  }
+ },
+ "paint3": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:paper"
+   },
+   {
+    "item": "minecraft:white_dye"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:paint3",
+   "count": 1
+  }
+ },
+ "rail1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:chain"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:rail1",
+   "count": 1
+  }
+ },
+ "rail2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:smooth_stone"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:rail2",
+   "count": 1
+  }
+ },
+ "sight1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:glass"
+   },
+   {
+    "item": "minecraft:redstone"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:sight1",
+   "count": 1
+  }
+ },
+ "sight2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:spyglass"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:sight2",
+   "count": 1
+  }
+ },
+ "sight3": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:glass"
+   },
+   {
+    "item": "minecraft:amethyst_shard"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:sight3",
+   "count": 1
+  }
+ },
+ "stock0": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:stick"
+   },
+   {
+    "item": "minecraft:stick"
+   },
+   {
+    "item": "minecraft:leather"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:stock0",
+   "count": 1
+  }
+ },
+ "stock1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "workshoparms:stock0"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:stock1",
+   "count": 1
+  }
+ },
+ "tip1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:flint"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:tip1",
+   "count": 1
+  }
+ },
+ "tip2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "minecraft:black_wool"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:tip2",
+   "count": 1
+  }
+ },
+ "trim1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:leather"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:oak_planks"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:trim1",
+   "count": 1
+  }
+ },
+ "trim2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:leather"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:piston"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:trim2",
+   "count": 1
+  }
+ },
+ "trim3": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:leather"
+   },
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:green_dye"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:trim3",
+   "count": 1
+  }
+ },
+ "tube1": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:flint"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:tube1",
+   "count": 1
+  }
+ },
+ "tube2": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_nugget"
+   },
+   {
+    "item": "minecraft:copper_ingot"
+   },
+   {
+    "item": "minecraft:chain"
+   }
+  ],
+  "result": {
+   "id": "workshoparms:tube2",
+   "count": 1
+  }
+ }
+}

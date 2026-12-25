@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:rabbit_hide"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:haft1",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:iron_block"
+  },
+  {
+   "item": "minecraft:copper_ingot"
+  },
+  {
+   "item": "minecraft:lever"
+  },
+  {
+   "item": "minecraft:spyglass"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:rpg",
+  "count": 1
+ }
+}

@@ -1,0 +1,74 @@
+m blank 2 50 @alloy
+m chassis 1 80 @blank redstone
+a casing 1 35 @alloy copper_ingot
+m aux1 1 100 @blank redstone iron_nugget glass
+m aux2 1 100 @blank stick stick iron_nugget
+m aux3 1 75 @blank copper_ingot fire_charge
+m barrel0 1 100 @blank @blank @blank copper_ingot
+m barrel1 1 100 @blank @blank @blank redstone
+m barrel2 1 100 @blank @blank @blank lapis_lazuli
+m frame1 1 160 @blank lever leather @chassis
+m frame2 1 160 @blank lever chain @chassis
+m frame3 1 160 @blank lever oak_planks @chassis
+m frame4 1 160 @blank lever copper_ingot @chassis
+m frame5 1 160 @blank lever green_dye @chassis
+m frame6 1 160 @blank lever flint @chassis
+m frame7 1 160 @blank lever iron_block @chassis
+m grip1 1 75 @blank stick leather
+m grip2 1 75 stick leather @blank
+m mag00 1 50 @blank copper_ingot
+m mag01 1 75 @mag00 @blank @blank
+m mag02 1 75 @blank @mag00 iron_nugget
+m mag03 1 125 @mag01 @blank @blank @blank redstone
+m mag04 1 100 @mag03 @blank @blank chain
+m mag05 1 125 @mag04 @blank @blank @blank chain
+m mag10 1 50 @blank redstone
+m mag11 1 75 @mag10 @blank @blank
+m mag12 1 75 @blank @mag10 iron_nugget
+m mag13 1 125 @mag11 @blank @blank @blank redstone
+m mag14 1 100 @mag13 @blank @blank chain
+m mag15 1 125 @mag14 @blank @blank @blank chain
+m mag20 1 50 @blank lapis_lazuli
+m mag21 1 75 @mag20 @blank @blank
+m mag22 1 75 @blank @mag20 iron_nugget
+m mag23 1 125 @mag21 @blank @blank @blank redstone
+m mag24 1 100 @mag23 @blank @blank chain
+m mag25 1 125 @mag24 @blank @blank @blank chain
+m paint1 1 75 @blank paper yellow_dye
+m paint2 1 75 @blank paper green_dye
+m paint3 1 75 @blank paper white_dye
+m rail1 1 50 chain @blank
+m rail2 1 50 smooth_stone @blank
+m sight1 1 75 glass redstone @blank
+m sight2 1 50 spyglass @blank
+m sight3 1 75 glass amethyst_shard @blank
+m stock0 1 100 @blank stick stick leather
+m stock1 1 50 @stock0 @blank
+m tip1 1 75 @blank @blank flint
+m tip2 1 75 @blank @blank black_wool
+m trim1 1 100 @blank leather iron_nugget oak_planks
+m trim2 1 100 @blank leather iron_nugget piston
+m trim3 1 100 @blank leather iron_nugget green_dye
+m tube1 1 100 @blank iron_nugget copper_ingot flint
+m tube2 1 100 @blank iron_nugget copper_ingot chain
+a ammo0 16 40 @casing gunpowder copper_ingot
+a ammo0_1 8 75 @casing gunpowder copper_ingot redstone
+a ammo0_2 8 75 @casing gunpowder copper_ingot quartz
+a ammo0_3 8 75 @casing gunpowder copper_ingot tnt
+a ammo0_4 8 75 @casing gunpowder copper_ingot blaze_powder
+a ammo0_5 8 75 @casing gunpowder copper_ingot gold_nugget
+a ammo0_6 8 75 @casing gunpowder copper_ingot glowstone_dust
+a ammo1 16 50 @casing gunpowder iron_ingot
+a ammo1_1 8 85 @casing gunpowder iron_ingot redstone
+a ammo1_2 8 85 @casing gunpowder iron_ingot quartz
+a ammo1_3 8 85 @casing gunpowder iron_ingot tnt
+a ammo1_4 8 85 @casing gunpowder iron_ingot blaze_powder
+a ammo1_5 8 85 @casing gunpowder iron_ingot gold_nugget
+a ammo1_6 8 85 @casing gunpowder iron_ingot glowstone_dust
+a ammo2 16 60 @casing gunpowder iron_ingot iron_ingot
+a ammo2_1 8 95 @casing gunpowder iron_ingot iron_ingot redstone
+a ammo2_2 8 95 @casing gunpowder iron_ingot iron_ingot quartz
+a ammo2_3 8 95 @casing gunpowder iron_ingot iron_ingot tnt
+a ammo2_4 8 95 @casing gunpowder iron_ingot iron_ingot blaze_powder
+a ammo2_5 8 95 @casing gunpowder iron_ingot iron_ingot gold_nugget
+a ammo2_6 8 95 @casing gunpowder iron_ingot iron_ingot glowstone_dust

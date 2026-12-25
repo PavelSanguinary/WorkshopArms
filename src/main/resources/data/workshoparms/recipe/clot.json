@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:bandage"
+  },
+  {
+   "item": "minecraft:spider_eye"
+  },
+  {
+   "item": "minecraft:redstone"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:clot",
+  "count": 1
+ }
+}

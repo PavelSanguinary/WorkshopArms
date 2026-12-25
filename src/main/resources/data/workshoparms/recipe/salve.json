@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:plantain"
+  },
+  {
+   "item": "minecraft:honeycomb"
+  },
+  {
+   "item": "minecraft:bowl"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:salve",
+  "count": 1
+ }
+}

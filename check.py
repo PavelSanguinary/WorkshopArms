@@ -1,0 +1,109 @@
+import json,sys,itertools,zipfile
+z=zipfile.ZipFile(sys.argv[1]);assert z.testzip()==None
+a='assets/workshoparms/';d='data/workshoparms/'
+def get(s):return json.loads(z.read(s))
+for s in z.namelist():
+ if s.endswith('.json'):get(s)
+items={s.split('.')[-1] for s in get(a+'lang/ru_ru.json') if s.startswith(('item.','block.'))}
+print(len(items),"items")
+for s in items:
+ model=get(a+'models/item/'+s+'.json')
+ if s.startswith('gun'):assert model['parent']=='builtin/entity'
+for path in z.namelist():
+ if path.startswith(a+'models/') and path.endswith('.json'):
+  obj=get(path)
+  for e in obj.get('elements',[]):
+   assert all(-16<=u<v<=32 for u,v in zip(e['from'],e['to']))
+   assert e.get('rotation',{}).get('angle',0) in (0,22.5,-22.5,45,-45)
+   for f in e['faces'].values():
+    tex=obj['textures'][f['texture'][1:]].split(':')[1]
+    assert z.read(a+'textures/'+tex+'.png').startswith(b'\x89PNG')
+used=set();seen=set()
+for b,m,s,h,t,g,r,f in itertools.product(*map(range,(3,2,2,3,3,3,3,4))):
+ keys=(f'body{f}',f'stock{s}{f}',f'mag{b}{m}',f'barrel{b}{t}',f'sight{h}',f'grip{g}',f'rail{b}{r}{f}')
+ assert keys not in seen;seen.add(keys);used.update(keys)
+assert len(seen)==3888 and len(used)==69
+for k in used:assert get(a+'models/module/'+k+'.json')['elements']
+rows=[s.split() for s in z.read('production.txt').decode().splitlines()]
+made={s[1] for s in rows}
+assert len(made)==len(rows) and made<=items
+assert len([s for s in rows if s[1].startswith('ammo')])==21
+available=items-made
+for _ in rows:
+ for machine,key,num,ticks,*cost in rows:
+  assert machine in ('a','m') and 0<int(num)<=64 and int(ticks)>0 and 0<len(set(cost))<=4
+  assert d+'recipe/'+key+'.json' not in z.namelist()
+  if all(x[1:] in available for x in cost if x.startswith('@')):available.add(key)
+assert available==items,items-available
+print(len(rows),'production jobs verified')
+recipes=set()
+for s in items:
+ if s.startswith('gun') or s in ('melee','night_optics','jetpack') or s in made:continue
+ obj=get(d+'recipe/'+s+'.json')
+ assert obj['result']['id']=='workshoparms:'+s
+ key=tuple(sorted(x['item'] for x in obj['ingredients']))
+ assert key not in recipes;recipes.add(key)
+ for x in key:
+  if x.startswith('workshoparms:'):assert x.split(':')[1] in items
+assert len(recipes)==len(get(d+'advancement/recipes/workshop.json')['rewards']['recipes'])
+for h,b,l,m in itertools.product(range(3),range(6),range(3),range(8)):
+ used.update((f'haft{h}','link0',f'edge{b}_{m}'))
+used.update(('joint0','joint1'))
+for k in used:assert get(a+'models/module/'+k+'.json')['elements']
+for i in range(8):used.add('haft'+str(i))
+for i in range(11):
+ for c in range(8):used.add(f'edge{i}_{c}')
+for i in range(1,8):
+ for c in range(4):used.add(f'frame{i}_{c}')
+for i in range(1,4):
+ for key in ('s','g','m0','m1','r0','r1','r2'):used.add(f'trim{i}{key}')
+ used.add(f'aux{i}')
+used.update(['ext0','ext1','sight3'])
+for k in used:assert get(a+'models/module/'+k+'.json')['elements']
+print(len(recipes),'recipes',len(used),'modules')
+for name in ('flash','smoke','trace','spark'):
+ assert get(a+'particles/'+name+'.json')['textures']==['workshoparms:'+name]
+ assert z.read(a+'textures/particle/'+name+'.png').startswith(b'\x89PNG')
+
+for obj in get(a+'sounds.json').values():
+ for v in obj['sounds']:
+  path=(v if isinstance(v,str) else v['name']).split(':')[1]
+  assert z.read(a+'sounds/'+path+'.ogg').startswith(b'OggS')
+print('OK: particle and sound links')
+assert get('workshoparms.mixins.json')['client']==['ArmsMixin','HeldMixin']
+assert z.read('workshop/pose/ArmsMixin.class').startswith(bytes.fromhex('cafebabe'))
+assert z.read(a+'textures/mob_effect/bleeding.png').startswith(b'\x89PNG')
+assert get(a+'lang/ru_ru.json')['effect.workshoparms.bleeding']
+sounds=get(a+'sounds.json')
+import csv,hashlib,io
+assert sounds['thrust']['sounds']==['workshoparms:thrust']
+base={k:v for k,v in sounds.items() if '_v' not in k and k!='thrust'}
+manifest=list(csv.DictReader(io.StringIO(z.read('audio_manifest.csv').decode())))
+assert len(manifest)==4*len(base) and len(set(v['sha256'] for v in manifest))==len(manifest)
+for v in manifest:
+ assert v['sources'] in ('A','B','AB')
+ assert hashlib.sha256(z.read(a+'sounds/'+v['file']+'.ogg')).hexdigest()==v['sha256']
+for k,v in base.items():
+ assert len(v['sounds'])==4
+ for i,snd in enumerate(v['sounds']):assert sounds[k+'_v'+str(i)]['sounds']==[snd]
+assert z.read('AUDIO_LICENSES.md')
+for tag in ['bypasses_cooldown','is_projectile','panic_causes']:
+ assert get('data/minecraft/tags/damage_type/'+tag+'.json')=={'replace':False,'values':['workshoparms:bullet']}
+assert get('data/workshoparms/damage_type/bullet.json')['scaling']=='when_caused_by_living_non_player'
+for f in ('bypasses_armor','bypasses_invulnerability','bypasses_shield'):
+ assert 'data/minecraft/tags/damage_type/'+f+'.json' not in z.namelist()
+print("OK: bullet-only cooldown tag, projectile classification, no armor/shield bypass")
+assert not any(x.endswith(('gui/ring.png','gui/dot.png')) for x in z.namelist())
+for k,h in enumerate([12.5,13.6,16.1,14]):
+ model=get(a+f'models/module/sight{k}.json')
+ if k:
+  assert any(e['faces']['up']['texture']=='#reticle' and abs((e['from'][1]+e['to'][1])*.5-h)<.01 for e in model['elements'])
+  for e in model['elements']:
+   if e['faces']['up']['texture']=='#reticle': continue
+   assert not(e['from'][1]<h<e['to'][1] and e['from'][2]<8<e['to'][2]),e
+print('OK: 80 sound banks, 320 unique samples, sight axes and HUD exclusions')
+assert all(k in sounds for k in ['axe0','axe1','hammer0','hammer1','flail0','flail1','chain','hitheavy','hitflesh'])
+for prefix,count in (('fire',9),('mute',9),('load',3),('mag',3),('empty',3),('equip',3),('launch',6),('boom',6)):
+ for j in range(count):assert prefix+str(j) in sounds
+for name in base:assert name.encode() in z.read('workshop/Fx.class')
+print('OK: audio event names in compiled registry')

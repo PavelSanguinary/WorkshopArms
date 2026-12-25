@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:gold_ingot"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  },
+  {
+   "item": "minecraft:redstone"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:medic_vest",
+  "count": 1
+ }
+}

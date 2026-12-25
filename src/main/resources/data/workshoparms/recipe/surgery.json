@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:firstaid"
+  },
+  {
+   "item": "workshoparms:splint"
+  },
+  {
+   "item": "workshoparms:clot"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:surgery",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:bandage"
+  },
+  {
+   "item": "workshoparms:salve"
+  },
+  {
+   "item": "workshoparms:tincture"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:firstaid",
+  "count": 1
+ }
+}

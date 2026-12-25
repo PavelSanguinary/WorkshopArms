@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:copper_block"
+  },
+  {
+   "item": "minecraft:copper_block"
+  },
+  {
+   "item": "minecraft:copper_block"
+  },
+  {
+   "item": "minecraft:copper_block"
+  },
+  {
+   "item": "minecraft:copper_block"
+  },
+  {
+   "item": "minecraft:copper_block"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  },
+  {
+   "item": "minecraft:redstone"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:engineer_vest",
+  "count": 1
+ }
+}
