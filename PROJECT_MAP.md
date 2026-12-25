@@ -1,0 +1,25 @@
+# Карта исходников
+
+Входная точка: `src/main/java/workshop/`. Ниже — адреса для первичного поиска; точные вызовы уточнять по исходникам.
+
+| Задача | Сначала читать |
+| --- | --- |
+| Регистрация предметов/блоков/вкладок | `Workshop.java`, `MedicalGear.java`, `Factory.java` |
+| Характеристики сборки огнестрела | `Kit.java`, `Gun.java`, `Feed.java` |
+| Выстрелы и попадания | `Gun.java`, `Combat.java`, `Body.java`, `Health.java` |
+| Ближний бой/прочность | `Combat.java`, `Blade.java`, `Wear.java` |
+| Зоны тела/отладка | `Body.java`, `Health.java`, `HitDebug.java`, `HitView.java` |
+| Раны/кровотечение/переломы | `Health.java`, `Trauma.java`, `Prognosis.java` |
+| Медицинское меню и сетевые данные | `HealthScreen.java`, `HealthNet.java`, `VisualCare.java` |
+| Медикаменты | `MedicalGear.java`, `Trauma.java`, `Health.java` |
+| Броня/бонусы/3D | `MedicalGear.java`, `Sets.java`, `ArmorShapes.java` |
+| Дополнительная экипировка | `Gear.java`, `GearClient.java`, `EquipmentView.java`, `Harness.java` |
+| Станки и производство | `Factory.java`, `FactoryScreen.java`, `WorkQueue.java`, `Supply.java` |
+| Ресурсы и генерация | `armor_assets.py`, `medical_assets.py`, `production_assets.py`, `base_recipes.json` |
+| Частицы/трассеры/звук | `ShotFx.java`, `ShotView.java`, `Fx.java`, `Muzzle.java`, `src/main/resources` |
+| Сеть/управление | `Order.java`, `Signal.java`, `Client.java` |
+| Конфигурации | `Sets.java`, `Health.java`, `VisualCare.java` |
+| Проверка содержимого JAR | `check.py` |
+| Java-тесты | `tests/*.java` |
+
+При разработке сначала читать одну строку карты, затем по вызовам перейти к зависимостям; после крупных рефакторингов обновлять таблицу.
