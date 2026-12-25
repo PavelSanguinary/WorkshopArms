@@ -1,0 +1,23 @@
+# Java / Gradle
+.gradle/
+build/
+out/
+*.class
+*.log
+
+# Local IDE and launch configurations
+.idea/
+*.iml
+.vscode/
+run/
+runs/
+
+# Local caches and temporary files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Generated jars and archives (publish through Releases)
+*.jar
+*.zip
