@@ -1,13 +1,22 @@
+Workshop Arms 3.6.3-WA — integrated build
+Java 21, ECJ compiler; NeoForge 21.1.172 local development dependencies.
+All 12 Java test runners and JAR resource validation passed.
+Minecraft client/server not launched. Gradle CI is separate.
+
+ArmorChecks
+OK: harness layers, full set defaults, medic power
+OK: 96 armor models, 6 rotations, 10008 transformed cubes
 CareChecks
 OK: 1200 recovery, penalty and sprint simulations; nausea onset/expiry, painkiller, tracer bounds and center exclusion
-TraumaChecks
-OK: 96 resistance cases, heavy armor fist reduction
-OK: two queue owners, capacity, repeat, 999 engineer durations
-OK: 384 armor cases, 112 treatment scenarios, pain, stabilization, bleeding, natural healing, config limits
-GunPoseChecks
-670230 poses, min 0.494 mean 0.58571565 max reach 11.12045 bad 0
 FeedChecks
 Feed: 9882 compatible, 5670 incompatible. Blocks 100..275
+GripChecks
+OK: 31680 grip requests, 3224 builds allow both manual modes
+GunPoseChecks
+670230 poses, min 0.494 mean 0.58571565 max reach 11.12045 bad 0
+HitChecks
+OK: 13048 directed rays, 72 headings, front/back/side, crouch, stride, swim, aim, translated bases
+Synthetic only: 160000 moving body builds + casts in 245.5 ms, 138540 intersections
 KitChecks
 OK: launch edges, ammo, cooldown and spectator gates
 OK: 11 attack profiles, charge thresholds, animation curves
@@ -15,21 +24,18 @@ OK: 10560 melee builds and switches
 OK: 1990656 kits, 405422 part selections and refund lists
 PhysicsChecks
 OK: 1216134 mount trials; 2592000 segment lengths; limits, damping and weight
-RoundTrip
-OK: 10560 binary NBT round trips; 14 patterns; sight height
-StrikeChecks
-WA: 10560 durability, repair, conversion, 3D part indices, combo and charge thresholds
-GripChecks
-OK: 31680 grip requests, 3224 builds allow both manual modes
 ShotChecks
 OK: 216 local barrel anchors and observer distances
-ArmorChecks
-OK: harness layers, full set defaults, medic power
-OK: 96 armor models, 6 rotations, 10008 transformed cubes
-HitChecks
-OK: 13048 directed rays, 72 headings, front/back/side, crouch, stride, swim, aim, translated bases
-Synthetic only: 160000 moving body builds + casts in 239.8 ms, 138540 intersections
-182 items
+StrikeChecks
+WA: 10560 durability, repair, conversion, 3D part indices, combo, shortened cooldowns and cone bounds
+OK: melee expansion, category widths, blocked rays, range, rear rejection, nearest target and exact body zone
+TraumaChecks
+OK: 96 resistance cases, heavy armor fist reduction
+OK: two queue owners, capacity, repeat, 999 engineer durations
+OK: 384 armor cases, 112 treatment scenarios, pain, stabilization, bleeding, natural healing, config limits
+RoundTrip
+OK: 10560 binary NBT round trips; 14 patterns; sight height
+183 items
 74 production jobs verified
 93 recipes 223 modules
 OK: particle and sound links

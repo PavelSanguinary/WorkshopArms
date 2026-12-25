@@ -64,8 +64,9 @@ final class Gun extends Item {
                 int add=free?cap-n:p.getInventory().clearOrCountMatchingItems(a->a.is(part(Ammo.key(b,type))),cap-n,new SimpleContainer(0));
                 if(add==0){delay(p,8);Combat.sound(p,p.position(),"empty"+family(k),.47f,1);info(p,"Нужны патроны "+CAL[b]);return;}
                 CustomData.update(DataComponents.CUSTOM_DATA,st,tag->tag.putInt("rounds",free?n:n+add));
-                delay(p,Health.reload(p,k));
-                Signal.send(p,Signal.RELOAD,Health.reload(p,k));
+                int ticks=Math.max(1,Health.reload(p,k));
+                delay(p,ticks);
+                Signal.reload(p,ticks,k.code());
                 Combat.sound(p,p.position(),(n>0?"mag":"load")+family(k),.71f,1.08f-.055f*k.m());
                 info(p,"Заряжено "+(n+add)+"/"+cap);return;
             }

@@ -2,13 +2,14 @@ plugins {
     id 'java'
     id 'net.neoforged.moddev' version '2.0.107'
 }
-version = '3.6.2-WA'
+version = '3.6.3-WA'
 group = 'workshop'
 base { archivesName = 'WorkshopArms-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 neoForge {
     version = '21.1.172'
+    addModdingDependenciesTo sourceSets.test
     runs {
         client { client() }
         server { server() }

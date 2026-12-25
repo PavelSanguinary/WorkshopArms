@@ -20,6 +20,20 @@ final class View {
     static float aim,oldAim;
     static int reserve,remaining;
     static int reload,total,texture,side;
+    private static int reloadSlot=-1,reloadBuild=-1;
+    private static long reloadStart;
+    private static net.minecraft.world.entity.player.Player reloadOwner;
+    private static net.minecraft.world.level.Level reloadLevel;
+    private static void clearReload(){
+        reload=total=0;reloadSlot=reloadBuild=-1;reloadOwner=null;reloadLevel=null;
+    }
+    static void beginReload(net.minecraft.world.entity.player.Player p,int build,int duration,long started){
+        reloadOwner=p;reloadLevel=p.level();
+        reloadSlot=p.getInventory().selected;reloadBuild=build;
+        reloadStart=started;total=duration;
+        reload=Feed.remaining(total,reloadStart,p.level().getGameTime());
+        if(reload==0)clearReload();
+    }
     static boolean captured;
     static Item held;
     static boolean localZoom;
@@ -33,12 +47,18 @@ final class View {
     }
     static void update(Minecraft mc){
         Item item=mc.player==null?null:mc.player.getMainHandItem().getItem();
-        if(!(item instanceof Gun)){aim=oldAim=0;}if(held!=item){oldAim=aim=0;held=item;reload=0;captured=false;}
+        if(!(item instanceof Gun)){aim=oldAim=0;}if(held!=item){oldAim=aim=0;held=item;captured=false;}
         if(item instanceof Gun gun){
             remaining=gun.rounds(mc.player.getMainHandItem());
             reserve=mc.player.getAbilities().instabuild?0:mc.player.getInventory().countItem(part(Ammo.key(gun.b,Ammo.type(mc.player.getMainHandItem()))));
         }
-        if(reload>0)reload--;
+        if(reload>0){
+            if(mc.player!=reloadOwner||mc.level!=reloadLevel){Client.delay=0;clearReload();return;}
+            if(!(item instanceof Gun)||mc.player.getInventory().selected!=reloadSlot
+                    ||Kit.from(mc.player.getMainHandItem()).code()!=reloadBuild){clearReload();return;}
+            reload=Feed.remaining(total,reloadStart,mc.player.level().getGameTime());
+            if(reload==0)clearReload();
+        }
     }
     // Read the world before drawing hands. Only the central crop is copied on the GPU.
     static void capture(Minecraft mc,float radius){

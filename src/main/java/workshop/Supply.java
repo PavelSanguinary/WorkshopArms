@@ -8,14 +8,29 @@ import net.minecraft.network.chat.Component;
 import java.util.*;
 import static workshop.Trauma.*;
 class Supply extends Item {
+    static final int CREATIVE_FULL=-2;
     final int id;
     Supply(Properties p,int i){super(p);id=i;}
     @Override public void appendHoverText(ItemStack st,TooltipContext c,List<Component> lines,TooltipFlag flags){
+        if(id==CREATIVE_FULL){
+            lines.add(Component.literal("§aМгновенно: все зоны, HP и медицинские таймеры"));
+            lines.add(Component.literal("§dТолько творческий режим • ПКМ • без расхода"));
+            return;
+        }
         lines.add(Component.literal(id<0?"§c+3 сердца • раны остаются":"§a"+uses[id]));
         lines.add(Component.literal("§7ПКМ • "+(id<0?"восстановить здоровье":"автовыбор зоны   H • вручную")));
     }
+    @Override public boolean isFoil(ItemStack st){return id==CREATIVE_FULL||super.isFoil(st);}
     @Override public InteractionResultHolder<ItemStack> use(Level l,Player p,InteractionHand h){
         var st=p.getItemInHand(h);
+        if(id==CREATIVE_FULL){
+            if(!p.isCreative()||!p.isAlive()||p.isSpectator()){
+                if(!l.isClientSide)notice(p,"Только творческий режим");
+                return InteractionResultHolder.fail(st);
+            }
+            if(p instanceof ServerPlayer sp)Health.fullRecovery(sp);
+            return InteractionResultHolder.sidedSuccess(st,l.isClientSide);
+        }
         if(p instanceof ServerPlayer sp){
             int[] d=Health.data(sp);
             if(d[COOLDOWN]>0)notice(p,"Подожди "+d[COOLDOWN]+" с");

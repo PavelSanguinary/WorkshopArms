@@ -24,7 +24,7 @@ public final class Motion {
         String[] layers;
         float previous,aim,oldKick,kick,priorAngle,oldCharge,charge;
         float run,prevRun;
-        long latest;
+        long latest,reloadStart;
         int wound,release=-100,remoteLoad,total;
         final Frame frame=new Frame();
         final Mount mount=new Mount();
@@ -55,7 +55,17 @@ public final class Motion {
         var s=state(p);
         if(event.serial()<=s.latest)return;
         s.latest=event.serial();
-        if(event.event()==Signal.RELOAD&&s.k!=null)s.total=s.remoteLoad=event.duration();
+        if(event.event()==Signal.RELOAD){
+            if(s.k==null||s.k.code()!=event.build()||event.duration()<=0)return;
+            if(p instanceof net.minecraft.client.player.LocalPlayer){
+                if(p.getInventory().selected!=event.variant())return;
+                View.beginReload(p,event.build(),event.duration(),event.started());
+                Client.delay=View.reload;
+            }
+            s.total=event.duration();s.reloadStart=event.started();
+            s.remoteLoad=Feed.remaining(s.total,s.reloadStart,p.level().getGameTime());
+            return;
+        }
         if(s.b==null||s.b.snapshot()!=event.build())return;
         if(event.event()==Signal.CANCEL){s.release=-100;s.charge=s.oldCharge=0;return;}
         if(event.event()==Signal.HEAVY||event.event()==Signal.LIGHT){
@@ -71,7 +81,7 @@ public final class Motion {
             State s=state(p);
             boolean own=mc.player==p;
             if(own){s.remoteLoad=View.reload;s.total=View.total;}
-            else if(s.remoteLoad>0)s.remoteLoad--;
+            else if(s.remoteLoad>0)s.remoteLoad=Feed.remaining(s.total,s.reloadStart,p.level().getGameTime());
             s.prevRun=s.run;s.run+=((p.isSprinting()?1:0)-s.run)*.36f;
             s.previous=s.aim;s.oldKick=s.kick;s.oldCharge=s.charge;
             boolean aiming=s.k!=null&&s.remoteLoad==0&&(own?mc.screen==null&&mc.options.keyUse.isDown():using(p));

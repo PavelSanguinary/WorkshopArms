@@ -22,9 +22,19 @@ final class HealthNet {
         public Type<Use> type(){return ID;}
         static final StreamCodec<RegistryFriendlyByteBuf,Use> CODEC=StreamCodec.of((b,v)->{b.writeByte(v.zone);b.writeByte(v.med);},b->new Use(b.readUnsignedByte(),b.readUnsignedByte()));
     }
+    record Edit(int action,int zone,int wound,int severity) implements CustomPacketPayload{
+        static final Type<Edit> ID=new Type<>(ResourceLocation.fromNamespaceAndPath(Workshop.ID,"health_edit"));
+        public Type<Edit> type(){return ID;}
+        static final StreamCodec<RegistryFriendlyByteBuf,Edit> CODEC=StreamCodec.of((b,v)->{
+            b.writeByte(v.action);b.writeByte(v.zone);b.writeByte(v.wound);b.writeByte(v.severity);
+        },b->new Edit(b.readUnsignedByte(),b.readUnsignedByte(),b.readUnsignedByte(),b.readUnsignedByte()));
+    }
     static void register(PayloadRegistrar r){
         r.playToClient(Readout.ID,Readout.CODEC,(v,c)->{if(v.settings)display=v.data;else body=v.data;});
         r.playToServer(Use.ID,Use.CODEC,(v,c)->Health.treat((ServerPlayer)c.player(),v.zone,v.med));
+        r.playToServer(Edit.ID,Edit.CODEC,(v,c)->{
+            if(c.player() instanceof ServerPlayer p)Health.editDamage(p,v.action,v.zone,v.wound,v.severity);
+        });
     }
     static void send(ServerPlayer p,int[] d){PacketDistributor.sendToPlayer(p,new Readout(d.clone(),d.length==configLength()));}
 }

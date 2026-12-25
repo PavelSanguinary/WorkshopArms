@@ -24,7 +24,8 @@ record Signal(int playerId,int event,int duration,long started,int variant,int b
     static void attack(Player p,int event,int variant,int build){
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Signal(p.getId(),event,0,p.level().getGameTime(),variant,build,++next));
     }
-    static void send(Player p,int event,int duration){
-        PacketDistributor.sendToPlayersTrackingEntity(p,new Signal(p.getId(),event,duration,p.level().getGameTime(),0,0,++next));
+    static void reload(Player p,int duration,int build){
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Signal(p.getId(),RELOAD,duration,
+            p.level().getGameTime(),p.getInventory().selected,build,++next));
     }
 }

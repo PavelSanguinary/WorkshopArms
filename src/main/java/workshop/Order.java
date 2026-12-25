@@ -22,7 +22,7 @@ record Order(int action,BlockPos pos,int code,int previous,int mode) implements 
         (buf,o)->{buf.writeInt(o.action);buf.writeBlockPos(o.pos);buf.writeInt(o.code);buf.writeInt(o.previous);buf.writeByte(o.mode);},
         buf->new Order(buf.readInt(),buf.readBlockPos(),buf.readInt(),buf.readInt(),buf.readByte()));
     static void register(RegisterPayloadHandlersEvent e){
-        var r=e.registrar("3.6.2-WA");Gear.register(r);HitDebug.register(r);HealthNet.register(r);Signal.register(r);ShotFx.register(r);r.playToServer(TYPE,CODEC,(o,c)->o.execute(c.player()));
+        var r=e.registrar("3.6.3-WA");Gear.register(r);HitDebug.register(r);HealthNet.register(r);Signal.register(r);ShotFx.register(r);r.playToServer(TYPE,CODEC,(o,c)->o.execute(c.player()));
     }
     void execute(Player p){
         if(!p.isAlive()||p.isSpectator())return;
