@@ -37,7 +37,22 @@ final class Health {
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e)->sync(e.getEntity()));
         bus.addListener((PlayerEvent.PlayerRespawnEvent e)->sync(e.getEntity()));
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e)->sync(e.getEntity()));
-        bus.addListener((PlayerEvent.Clone e)->{if(HitDebug.active.remove(e.getOriginal())&&e.getEntity() instanceof ServerPlayer replacement)HitDebug.active.add(replacement);if(!e.isWasDeath()&&e.getOriginal() instanceof ServerPlayer old)e.getEntity().getPersistentData().putIntArray(DATA,data(old).clone());});
+        bus.addListener((PlayerEvent.Clone e)->{
+            if(!(e.getEntity() instanceof ServerPlayer replacement)||!(e.getOriginal() instanceof ServerPlayer old))return;
+            if(HitDebug.active.remove(old))HitDebug.active.add(replacement);
+            if(e.isWasDeath()){
+                // Reset both persistent and cached medical state; RespawnEvent synchronizes the new player.
+                int[] d=new int[SIZE];
+                replacement.getPersistentData().putIntArray(DATA,d.clone());
+                cache.put(replacement,d);
+                clearInjuryEffects(replacement);
+            }else{
+                int[] d=data(old).clone();
+                replacement.getPersistentData().putIntArray(DATA,d.clone());
+                cache.put(replacement,d);
+            }
+            cache.remove(old);pending.remove(old);pending.remove(replacement);
+        });
         bus.addListener((LivingIncomingDamageEvent e)->{
             var s=e.getSource();
             if(s.getDirectEntity() instanceof Player who&&s.is(DamageTypes.PLAYER_ATTACK)&&MedicalGear.full(who)==2)e.setAmount(e.getAmount()*Sets.up(2));
@@ -62,6 +77,44 @@ final class Health {
     }
     static void sync(Player p){if(p instanceof ServerPlayer sp){HealthNet.send(sp,config);HealthNet.send(sp,data(sp));}}
     static void save(ServerPlayer p,int[] d){p.getPersistentData().putIntArray(DATA,d.clone());HealthNet.send(p,d);}
+    static void clearInjuryEffects(ServerPlayer p){
+        p.removeEffect(Combat.BLEED);
+        // Preserve unrelated potion effects and equipment bonuses.
+        penalty(p.getAttribute(Attributes.MOVEMENT_SPEED),0);
+        penalty(p.getAttribute(Attributes.JUMP_STRENGTH),0);
+        penalty(p.getAttribute(Attributes.ATTACK_SPEED),0);
+    }
+    static boolean creativeAccess(ServerPlayer p){
+        return p.isCreative()&&p.isAlive()&&!p.isSpectator();
+    }
+    static void fullRecovery(ServerPlayer p){
+        if(!creativeAccess(p))return;
+        int[] d=data(p);Trauma.clear(d);
+        pending.remove(p);
+        clearInjuryEffects(p);
+        p.setHealth(p.getMaxHealth());
+        save(p,d);
+        Supply.notice(p,"Здоровье и все зоны восстановлены");
+    }
+    static void editDamage(ServerPlayer p,int action,int z,int type,int severity){
+        if(!creativeAccess(p)||!Trauma.validEdit(action,z,type,severity))return;
+        if(action==2){fullRecovery(p);return;}
+        int[] d=data(p);
+        if(action==0)Trauma.editWound(d,z,type,severity);
+        else if(action==1)Trauma.clearZone(d,z);
+        else{
+            // Select three different zones and a random injury and severity for each.
+            int mask=0;
+            while(Integer.bitCount(mask)<3){
+                int zone=p.getRandom().nextInt(8);
+                if((mask&(1<<zone))!=0)continue;
+                mask|=1<<zone;
+                Trauma.editWound(d,zone,p.getRandom().nextInt(BLEED+1),1+p.getRandom().nextInt(100));
+            }
+        }
+        pending.remove(p);
+        save(p,d);
+    }
     static int arms(Player p){return worst(p instanceof ServerPlayer sp?data(sp):HealthNet.body,2,4);}
     static int reload(Player p,Kit k){return Math.round(k.reload()*(1+arms(p)*.006f)/(MedicalGear.full(p)==8?1+(p.level().isClientSide?HealthNet.display[118]:Sets.value(8))*.01f:1f));}
     static void treat(ServerPlayer p,int z,int id){
