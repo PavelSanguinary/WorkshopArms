@@ -18,12 +18,24 @@ record Style(int prep,int wind,int active,int follow,int rest,int charge,int dam
         int recovery=(chain?14:RETURN[h])+Math.round(weight*4)+(two?1:0);
         int prep=Math.max(1,start/4),finish=Math.max(2,recovery/3);
         int damage=POWER[h]+MATERIAL[b.metal()]+(weight>.61?1:0)+(two&&h!=9?1:0);
-        int reach=Math.clamp(Math.round((edge-16)*.36f)+(h==6?5:h==4?-2:0)+(chain?2:0),-5,16);
+        int reach=Math.clamp(Math.round((edge-16)*.36f)+(h==6?5:h==4?-3:0)+(chain?3:0)+(two&&h!=4?1:0),-5,16);
         return new Style(prep,start-prep,active,finish,recovery-finish,start+Math.max(5,start/2),damage,reach,
                          weight,back,edge,b.size()>0,chain,two,h);
     }
     int impact(boolean heavy){return (heavy?0:prep+wind)+(active+1)/2;}
-    int duration(boolean heavy){return (heavy?0:prep+wind)+active+follow+rest+(heavy?Math.max(4,rest/2):0);}
+    int duration(boolean heavy){
+        int original=(heavy?0:prep+wind)+active+follow+rest+(heavy?Math.max(4,rest/2):0);
+        return Math.max(2,Math.round(original*.75f));
+    }
+    // Half-angles of the forgiving attack cone, measured from the crosshair.
+    // Thrusts are deliberately narrower than arcing strikes.
+    int sweepHorizontal(){return switch(category()){
+        case 0->14;case 1->25;case 2->32;case 3->28;case 4->22;
+        case 5->12;case 6->30;case 7->26;default->34;
+    };}
+    int sweepVertical(){return switch(category()){
+        case 0->20;case 1,2,3,6->23;case 4,7,8->24;default->15;
+    };}
     int category(){
         if(chain)return 8;
         return switch(head){
