@@ -1,13 +1,14 @@
 const {fs,assets}=require('./materials.cjs');
 const {load}=require('./render.cjs');
 const textures={ak:load('block/ak'),reticle:load('block/reticle')};
-function gun({paint=0,stock=1,feed=0,b=1,tip=0,sight=0,grip=0,rail=0,trim=1,aux=0,length=0,first=false}={}){
+function gun({paint=0,stock=1,feed=0,b=1,tip=0,sight=0,grip=0,rail=0,trim=1,aux=0,length=0,first=false,energy=null}={}){
  const finish=trim?3+trim:paint;
- const keys=['frame3_'+paint,!first&&'stock'+finish+stock,'mag'+feed,'barrel'+b+tip,'sight'+sight,aux!==3&&'grip'+grip,'rail'+finish+rail,aux&&'aux'+aux,trim&&'handle'+trim,!sight&&'post'+b];
+ if(energy)textures.atlas=load('block/energy');
+ const keys=energy?[energy]:['frame3_'+paint,!first&&'stock'+finish+stock,'mag'+feed,'barrel'+b+tip,'sight'+sight,aux!==3&&'grip'+grip,'rail'+finish+rail,aux&&'aux'+aux,trim&&'handle'+trim,!sight&&'post'+b];
  const quads=[];
  for(const [idx,key] of keys.entries()){
   if(!key)continue;
-  const model=JSON.parse(fs.readFileSync(assets+'models/module/'+(idx?'ak/':'')+key+'.json'));
+  const model=JSON.parse(fs.readFileSync(assets+(energy?'models/item/':'models/module/')+(idx?'ak/':'')+key+'.json'));
   for(const {from:F,to:T,faces,rotation:r} of model.elements){
    for(const [side,verts] of Object.entries({north:[3,2,0,1],south:[6,7,5,4],west:[2,6,4,0],east:[7,3,1,5],up:[2,3,7,6],down:[4,5,1,0]})){
     const f=faces[side],tex=textures[f.texture.slice(1)];

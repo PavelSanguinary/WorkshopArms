@@ -35,3 +35,16 @@ allprojects {
     }
 }
 ```
+
+## 4.0.0-alpha.2
+
+Новые модели и текстуры созданы Codex для Workshop Arms на основе собственных ассетов alpha.1. Общие палитры и экспорт сохранены. Сторонние модели, текстуры, музыка и эмблемы не импортированы. Звуки и частицы вызываются из установленного Minecraft, их файлы не распространяются.
+
+| Игровые файлы | Редактируемые источники |
+| --- | --- |
+| TechArmor.java, textures/models/armor/{guard,advanced,marine,terminator}_layer_{1,2}.png | art/alpha2/armor.cjs, art/alpha1/materials.cjs, art/alpha1/export.cjs |
+| models/item и textures/item для 16 частей | art/alpha2/icons.cjs, tests/Catalog.java |
+| models/item/{phoenix,spectrum}.json и textures/block/energy.png | art/alpha2/rifles.cjs, трансформации предмета из модели RPG проекта |
+| Контрольный лист и шесть GLB | art/alpha2/preview.cjs и экспорт alpha.1 |
+
+Сначала выполнить `node art/alpha1/export.cjs --tech` и `node art/alpha2/rifles.cjs`. Для генерации сетки в задаче exportCatalog выше добавить `args 'tech'` и заменить имя выходного файла на alpha2.mesh. Затем выполнить `node art/alpha2/icons.cjs build/alpha2.mesh`, `node art/alpha2/preview.cjs build/alpha2.mesh build` и повторить сборку.

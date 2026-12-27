@@ -91,7 +91,7 @@ final class Client {
                 PacketDistributor.sendToServer(new Order(5,BlockPos.ZERO,Blade.read(p.getMainHandItem()).code(),p.getInventory().selected));
             }return;
         }
-        if(m.player!=null&&e.isAttack()&&m.player.getMainHandItem().getItem() instanceof Gun){
+        if(m.player!=null&&e.isAttack()&&(m.player.getMainHandItem().getItem() instanceof Gun||m.player.getMainHandItem().getItem() instanceof EnergyRifle)){
             e.setCanceled(true);e.setSwingHand(false);
             if(m.screen==null)attackQueued=true;
         }
@@ -100,6 +100,13 @@ final class Client {
         var p=mc.player;
         if(p==null||p.isSpectator()||delay>0||View.reload>0||!mc.isWindowActive()||!mc.mouseHandler.isMouseGrabbed())return;
         var st=p.getMainHandItem();
+        if(st.getItem() instanceof EnergyRifle rifle){
+            int left=rifle.left(st);
+            if(load&&left==rifle.spec.capacity)return;
+            PacketDistributor.sendToServer(new Order(load?1:0,BlockPos.ZERO,rifle.spec.ordinal(),p.getInventory().selected));
+            delay=rifle.spec.delay(load,left);
+            return;
+        }
         if(!(st.getItem() instanceof Gun g))return;
         var k=Kit.from(st);
         PacketDistributor.sendToServer(new Order(load?1:0,BlockPos.ZERO,View.aim>.75f?1:0,0));

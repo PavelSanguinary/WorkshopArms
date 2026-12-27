@@ -4,6 +4,7 @@
 
 | Задача | Сначала читать |
 | --- | --- |
+| Технологическая броня и винтовки | `Tech.java`, `TechArmor.java`, `EnergyRifle.java`, `MedicalGear.java`, `Health.java`, `Order.java`, `art/alpha2/`, `TECH_ALPHA2.md` |
 | Эталоны 4.0.0-alpha.1 | `ArmorShapes.java` → `AlphaArmor.java`, `Client.layers/modules` → `AkModels.java`, `art/alpha1/`, `ASSET_ORIGINS.md`, `tests/AlphaChecks.java` |
 | Регистрация предметов/блоков/вкладок | `Workshop.java`, `MedicalGear.java`, `Factory.java` |
 | Характеристики сборки огнестрела | `Kit.java`, `Gun.java`, `Feed.java` |

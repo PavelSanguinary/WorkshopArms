@@ -11,6 +11,7 @@ import net.minecraft.world.damagesource.*;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -58,6 +59,14 @@ final class Health {
             if(s.getDirectEntity() instanceof Player who&&s.is(DamageTypes.PLAYER_ATTACK)&&MedicalGear.full(who)==2)e.setAmount(e.getAmount()*Sets.up(2));
             if(e.getEntity() instanceof Player victim){
                 int set=MedicalGear.full(victim);
+                // A mixed set can still grant global vanilla armor from other slots.
+                // Suppress that reduction only when every direct contact is resolved zonally.
+                Contact c=contact.get();
+                if(c!=null&&c.victim==victim&&!c.hits.isEmpty()&&c.hits.stream().allMatch(h->{
+                    ItemStack st=victim.getItemBySlot(slot(h.zone()));
+                    return st.getItem() instanceof MedicalGear g&&fits(h.zone(),g.set)
+                            &&(g.set>=Tech.FIRST||EnergyRifle.kind(s)!=null);
+                }))e.addReductionModifier(DamageContainer.Reduction.ARMOR,(container,reduction)->0f);
                 if(set==0&&s.is(DamageTypes.FREEZE))e.setAmount(e.getAmount()*Sets.down(0));
                 if(set==7&&s.is(DamageTypeTags.IS_EXPLOSION))e.setAmount(e.getAmount()*Sets.down(7));
             }
@@ -138,6 +147,7 @@ final class Health {
         if(n>damage(d,z))p.heal((n-damage(d,z))*.045f);
     }
     static int classify(DamageSource s,Contact c){
+        if(EnergyRifle.kind(s)!=null)return 5;
         if(c!=null&&c.bullet)return 3;
         if(s.is(DamageTypeTags.IS_EXPLOSION))return 6;
         if(s.is(DamageTypeTags.IS_FIRE))return 5;
@@ -212,7 +222,7 @@ final class Health {
         boolean fist=s.is(DamageTypes.PLAYER_ATTACK)&&s.getDirectEntity() instanceof Player who&&who.getMainHandItem().isEmpty();
         if(t<0){
             float general=0;
-            for(ItemStack piece:p.getArmorSlots())if(piece.getItem() instanceof MedicalGear g){
+            for(ItemStack piece:p.getArmorSlots())if(piece.getItem() instanceof MedicalGear g&&g.set<Tech.FIRST){
                 float share=switch(g.getType()){case CHESTPLATE->.4f;case LEGGINGS->.3f;default->.15f;};
                 general+=share*mitigation(config,g.set,-1,(float)piece.getDamageValue()/piece.getMaxDamage(),false,false);
             }
@@ -234,7 +244,17 @@ final class Health {
             boolean covered=!st.isEmpty()&&(!(st.getItem() instanceof MedicalGear armorItem)||fits(z,armorItem.set));
             float net=e.getNewDamage()*weight*Ammo.factor(ammo,covered),stopped=0;
             if(st.getItem() instanceof MedicalGear g&&fits(z,g.set)){
-                stopped=net*mitigation(config,g.set,t,(float)st.getDamageValue()/st.getMaxDamage(),fist,ammo==2);
+                float damageRatio=(float)st.getDamageValue()/st.getMaxDamage();
+                if(g.set>=Tech.FIRST){
+                    Tech.Kind kind=EnergyRifle.kind(s);
+                    if(kind==null){
+                        if(t==3)kind=Tech.Kind.BULLET;
+                        else if(s.is(DamageTypeTags.IS_EXPLOSION))kind=Tech.Kind.BLAST;
+                        else if(t<=2&&!s.is(DamageTypeTags.IS_FALL)
+                                &&s.getDirectEntity() instanceof LivingEntity)kind=Tech.Kind.MELEE;
+                    }
+                    if(kind!=null)stopped=net*Tech.mitigation(g.set,kind,damageRatio,config[89],ammo==2);
+                }else stopped=net*mitigation(config,g.set,t,damageRatio,fist,ammo==2);
                 net-=stopped;
                 wear.merge(slot,weight,Float::sum);
             }
@@ -260,13 +280,13 @@ final class Health {
         boolean changed=false;
         for(Portion a:impact.parts){
             float n=impact.net>0?e.getNewDamage()*a.net/impact.net:0;
-            changed|=trauma(p,a,impact.type,n);
+            changed|=trauma(p,a,impact.type,n,EnergyRifle.kind(impact.source)!=null);
         }
         if(changed)save(p,data(p));
     }
-    static boolean trauma(ServerPlayer p,Portion a,int t,float n){
+    static boolean trauma(ServerPlayer p,Portion a,int t,float n,boolean energy){
         var r=p.getRandom();int z=a.hit.zone();
-        if(a.stopped>=3&&r.nextInt(100)<config[85]){t=2;n=a.stopped*.55f;}
+        if(!energy&&a.stopped>=3&&r.nextInt(100)<config[85]){t=2;n=a.stopped*.55f;}
         else{
             if(n<=0||n*10<config[88])return false;
             if(t==2&&n>=5&&r.nextInt(100)<config[44])t=4;
@@ -299,7 +319,7 @@ final class Health {
         if(p.tickCount%10!=0)return;
         double load=0;
         if(active)for(ItemStack st:p.getArmorSlots())if(st.getItem() instanceof MedicalGear g)
-            load+=config[offset(g.set)+4]*switch(g.getType()){case CHESTPLATE->.004;case LEGGINGS->.003;default->.0015;};
+            load+=(g.set>=Tech.FIRST?Tech.suit(g.set).weight():config[offset(g.set)+4])*switch(g.getType()){case CHESTPLATE->.004;case LEGGINGS->.003;default->.0015;};
         int full=active?MedicalGear.full(p):-1;
         if(full==0&&p.getTicksFrozen()>0)p.setTicksFrozen(Math.max(0,p.getTicksFrozen()-Math.round(Sets.value(0)*.1f)));
         if(full==1||full==6)load-=Sets.value(full)*.01;

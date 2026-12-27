@@ -22,7 +22,7 @@ record Order(int action,BlockPos pos,int code,int previous,int mode) implements 
         (buf,o)->{buf.writeInt(o.action);buf.writeBlockPos(o.pos);buf.writeInt(o.code);buf.writeInt(o.previous);buf.writeByte(o.mode);},
         buf->new Order(buf.readInt(),buf.readBlockPos(),buf.readInt(),buf.readInt(),buf.readByte()));
     static void register(RegisterPayloadHandlersEvent e){
-        var r=e.registrar("3.6.3-WA");Gear.register(r);HitDebug.register(r);HealthNet.register(r);Signal.register(r);ShotFx.register(r);r.playToServer(TYPE,CODEC,(o,c)->o.execute(c.player()));
+        var r=e.registrar("4.0.0-alpha.2");Gear.register(r);HitDebug.register(r);HealthNet.register(r);Signal.register(r);ShotFx.register(r);r.playToServer(TYPE,CODEC,(o,c)->o.execute(c.player()));
     }
     void execute(Player p){
         if(!p.isAlive()||p.isSpectator())return;
@@ -36,7 +36,9 @@ record Order(int action,BlockPos pos,int code,int previous,int mode) implements 
             if(Special.launch(level,p,st,5,1))p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);return;
         }
         if(action==0||action==1){
-            if(st.getItem() instanceof Gun g)g.trigger(p,st,action==1,code==1);
+            if(st.getItem() instanceof EnergyRifle rifle&&previous==p.getInventory().selected&&code==rifle.spec.ordinal())
+                rifle.trigger(p,st,action==1);
+            else if(st.getItem() instanceof Gun g)g.trigger(p,st,action==1,code==1);
             return;
         }
         if(action==8&&p.distanceToSqr(pos.getCenter())<=36&&p.level().getBlockState(pos).is(BENCH.get())&&p.level().mayInteract(p,pos)){

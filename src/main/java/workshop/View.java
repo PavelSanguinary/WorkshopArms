@@ -146,6 +146,13 @@ final class View {
         if(m.player==null||m.player.isSpectator()||m.options.hideGui||m.screen!=null)return;
         for(int i=7;i<80;i+=10)if(HealthNet.body[i]>0){e.getGuiGraphics().drawString(m.font,"Кровотечение • "+Client.HEALTH.getTranslatedKeyMessage().getString(),8,8,0xffff806b,true);break;}
         var st=m.player.getMainHandItem();
+        if(st.getItem() instanceof EnergyRifle rifle){
+            var g=e.getGuiGraphics();
+            String label=rifle.charging(st,m.player.level().getGameTime())?"Перезарядка…":rifle.left(st)+" / "+rifle.spec.capacity;
+            int col=rifle.spec==Tech.Rifle.SPECTRUM?0xff63efff:0xffffaa61;
+            g.drawString(m.font,label,g.guiWidth()-m.font.width(label)-12,g.guiHeight()-44,col,true);
+            return;
+        }
         if(st.getItem() instanceof Combat&&Motion.using(m.player)){
             var g=e.getGuiGraphics();int cx=g.guiWidth()/2,cy=g.guiHeight()/2+21;
             float f=Math.min(1f,m.player.getTicksUsingItem()/(float)Blade.read(st).style().charge());

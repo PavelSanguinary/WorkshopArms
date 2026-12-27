@@ -1,0 +1,42 @@
+package workshop;
+
+/** Shared, immutable test balance. Never index the legacy 128-int health packet with a tech ID. */
+final class Tech {
+    static final int FIRST=12;
+    enum Kind { BULLET, LASER, PLASMA, BLAST, MELEE }
+    record Suit(int bullet,int laser,int plasma,int blast,int melee,int weight) {
+        int resist(Kind kind){
+            return switch(kind){
+                case BULLET -> bullet;
+                case LASER -> laser;
+                case PLASMA -> plasma;
+                case BLAST -> blast;
+                case MELEE -> melee;
+            };
+        }
+    }
+    static final Suit[] suits={
+        new Suit(45,75,15,30,40,10),
+        new Suit(55,65,35,45,50,12),
+        new Suit(80,75,35,75,85,22),
+        new Suit(90,85,60,85,90,32)
+    };
+    static Suit suit(int set){return suits[set-FIRST];}
+    static float mitigation(int set,Kind kind,float wear,int penalty,boolean piercing){
+        float condition=1-Math.clamp(wear,0f,1f)*penalty*.01f;
+        return suit(set).resist(kind)*.01f*condition*(piercing?.55f:1f);
+    }
+    enum Rifle {
+        SPECTRUM("spectrum",100,6,6,24,30,Kind.LASER),
+        PHOENIX("phoenix",60,12,18,8,50,Kind.PLASMA);
+        final String id;
+        final int range,power,interval,capacity,reload;
+        final Kind kind;
+        Rifle(String id,int range,int power,int interval,int capacity,int reload,Kind kind){
+            this.id=id;this.range=range;this.power=power;this.interval=interval;
+            this.capacity=capacity;this.reload=reload;this.kind=kind;
+        }
+        int remaining(int used){return capacity-Math.clamp(used,0,capacity);}
+        int delay(boolean load,int left){return load||left==0?reload:interval;}
+    }
+}
