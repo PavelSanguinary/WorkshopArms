@@ -4,6 +4,7 @@
 
 | Задача | Сначала читать |
 | --- | --- |
+| Эталоны 4.0.0-alpha.1 | `ArmorShapes.java` → `AlphaArmor.java`, `Client.layers/modules` → `AkModels.java`, `art/alpha1/`, `ASSET_ORIGINS.md`, `tests/AlphaChecks.java` |
 | Регистрация предметов/блоков/вкладок | `Workshop.java`, `MedicalGear.java`, `Factory.java` |
 | Характеристики сборки огнестрела | `Kit.java`, `Gun.java`, `Feed.java` |
 | Выстрелы и попадания | `Gun.java`, `Combat.java`, `Body.java`, `Health.java` |

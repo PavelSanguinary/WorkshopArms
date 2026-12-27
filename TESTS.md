@@ -8,7 +8,7 @@ gradle --no-daemon check
 gradle --no-daemon build
 ```
 
-`check` вызывает тесты `KitChecks`, `PhysicsChecks`, `RoundTrip`, `StrikeChecks`, `GunPoseChecks`, `GripChecks`, `ShotChecks`, `FeedChecks`, `TraumaChecks`, `ArmorChecks`, `HitChecks`, `CareChecks`.
+`check` вызывает тесты `AlphaChecks`, `KitChecks`, `PhysicsChecks`, `RoundTrip`, `StrikeChecks`, `GunPoseChecks`, `GripChecks`, `ShotChecks`, `FeedChecks`, `TraumaChecks`, `ArmorChecks`, `HitChecks`, `CareChecks`.
 
 При наличии собранного JAR дополнительная валидация ресурсов:
 
@@ -17,6 +17,10 @@ python3 check.py build/libs/<точное-имя-jar>
 ```
 
 Не подставлять имя JAR наугад: брать фактический файл из build/libs. Это проверка структуры ресурсов, а не игровой запуск.
+
+## 4.0.0-alpha.1
+
+`AlphaChecks` перебирает ключи АК, проверяет регистрацию и наличие JSON, распределение геометрии по слотам обоих скинов. `check.py` проверяет размеры иконок и атласов, границы UV модулей, оси прицелов и координаты дульных срезов. Перебор не заменяет загрузку моделей клиентом. [Ручная проверка](ALPHA_TEST.md).
 
 ## Обязательные ручные сценарии
 1. Один игрок: загрузка мира, инвентарь, рецепты, GUI, создание оружия и брони.
