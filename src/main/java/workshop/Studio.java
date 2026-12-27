@@ -18,6 +18,7 @@ class Studio extends Screen {
     final BlockPos pos;
     Kit old,k,start;
     boolean help,drag,patterns;
+    int node;
     int selected,mx,my;
     float scale,ox,oy,yaw=-13,pitch=10,zoom=1;
     Studio(BlockPos p){
@@ -57,9 +58,12 @@ class Studio extends Screen {
         var ps=g.pose();ps.pushPose();ps.translate(ox,oy,0);ps.scale(scale,scale,1);
         rect(g,-1,-1,502,300,BORDER);rect(g,0,0,500,298,BG);
         rect(g,0,0,4,26,ACC);
-        label(g,"WA  /  3.5",12,9,ACC);
+        label(g,"WA  /  4.0",12,9,ACC);
         if(help)label(g,"СПРАВОЧНИК",79,9,TXT);
-        else btn(g,patterns?"К деталям":"Образцы",79,4,126,18,patterns);
+        else {
+            btn(g,patterns?"Назад":"Образцы",79,4,63,18,patterns);
+            btn(g,k.tech()?"Обычное":"Техно",145,4,60,18,k.tech());
+        }
         if(!help)btn(g,"Ближний бой",214,4,116,18,false);
         if(!help)btn(g,"Сброс",336,4,54,18,false);
         if(pos!=null)btn(g,help?"Назад":"Рецепты",394,4,72,18,false);
@@ -115,8 +119,8 @@ class Studio extends Screen {
         rect(g,6,27,331,135,0xff182329);
         for(int x=11;x<337;x+=15)rect(g,x,27,1,135,0xff202f37);
         for(int y=34;y<162;y+=15)rect(g,6,y,331,1,0xff202f37);
-        label(g,NAME[k.b()]+"  /  "+CAL[k.b()],14,34,TXT);
-        if(k.body()!=7||k.length()!=2)label(g,showPoints()?"Номер — деталь  •  Вращай мышью  •  Колесо — масштаб":"ПКМ по модели — вернуть вид сбоку",14,147,DIM);
+        label(g,k.tech()?Arsenal.names[k.body()-8]:NAME[k.b()]+"  /  "+CAL[k.b()],14,34,TXT);
+        if(k.body()!=7||k.length()!=2)label(g,k.tech()?"Вращай мышью • Колесо — масштаб":showPoints()?"Номер — деталь  •  Вращай мышью  •  Колесо — масштаб":"ПКМ по модели — вернуть вид сбоку",14,147,DIM);
         g.flush();
         g.enableScissor(7,28,336,161);
         var ps=g.pose();ps.pushPose();
@@ -127,7 +131,7 @@ class Studio extends Screen {
         ps.mulPose(Axis.YP.rotationDegrees(yaw));
         Lighting.setupFor3DItems();
         Client.draw(k,new ItemStack(gun(k.b(),k.m(),k.s())),ps,g.bufferSource(),LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
-        g.flush();ps.popPose();g.disableScissor();points(g);
+        g.flush();ps.popPose();g.disableScissor();if(k.tech()){technology(g);return;}points(g);
         rect(g,341,27,153,135,TILE);
         label(g,"ХАРАКТЕРИСТИКИ",350,34,ACC);
         var ref=old==null?start:old;
@@ -186,6 +190,29 @@ class Studio extends Screen {
         label(g,old==null?"ЛКМ огонь • ПКМ прицел • R зарядка • O оптика • G модуль":"Снятые детали и патроны вернутся в инвентарь",10,276,DIM);
         btn(g,old==null?"СОБРАТЬ":"ПРИМЕНИТЬ",342,257,152,33,missing.isEmpty()&&!same);
     }
+    void technology(GuiGraphics g){
+        rect(g,341,27,153,135,TILE);
+        label(g,"ТЕХНОЛОГИИ",350,34,ACC);
+        label(g,"Урон   "+(k.rifle()==Tech.Rifle.EMP?"ЭМИ":k.damage()+(k.rifle()==Tech.Rifle.SCATTER?" × 6":" HP")),350,53,TXT);
+        label(g,"Дальность   "+k.range()+" бл.",350,70,TXT);
+        label(g,"Заряд   "+k.cap(),350,87,TXT);
+        label(g,"Интервал   "+k.delay()/20f+" с",350,104,TXT);
+        label(g,"Перезарядка   "+k.reload()/20f+" с",350,121,TXT);
+        label(g,"Отдача   "+Math.max(1,k.kick()-k.grip()-k.rail()),350,138,TXT);
+        for(int i=0;i<7;i++)btn(g,Arsenal.names[i],6+70*i,166,68,22,k.body()==8+i);
+        for(int i=0;i<6;i++){
+            int x=6+82*i;
+            btn(g,Arsenal.groups[i],x,192,80,26,node==i);
+            if(!available(k,Arsenal.fields[i]))rect(g,x,215,80,2,BAD);
+        }
+        int field=Arsenal.fields[node];
+        for(int i=0;i<Arsenal.options[node].length;i++)
+            btn(g,Arsenal.options[node][i],6+122*i,222,119,25,k.val(field)==i);
+        String miss=k.changes(old).stream().filter(key->!have(key)).findFirst().orElse("");
+        label(g,miss.isEmpty()?"ЛКМ • выстрел   ПКМ • прицел   R • зарядка":"Нужно • "+part(miss).getDescription().getString(),10,263,miss.isEmpty()?OK:BAD);
+        label(g,"Снятые детали возвращаются в выживании",10,279,DIM);
+        btn(g,old==null?"СОБРАТЬ":"ПРИМЕНИТЬ",342,257,152,33,miss.isEmpty()&&!k.equals(old));
+    }
     void stat(GuiGraphics g,int y,String title,int val,int prev,int max,boolean inverse){
         int color=val==prev?TXT:(val>prev)!=inverse?OK:BAD;
         label(g,title,350,y,DIM);
@@ -226,7 +253,22 @@ class Studio extends Screen {
         if(help)return true;
         if(in(214,4,116,18)){minecraft.setScreen(new ForgeScreen(pos));return true;}
         if(in(336,4,54,18)){k=start;patterns=false;pitch=10;yaw=-13;zoom=1;return true;}
-        if(in(79,4,126,18)){patterns=!patterns;return true;}
+        if(in(145,4,60,18)){
+            if(old==null){k=k.tech()?start:Arsenal.stock(0);patterns=false;selected=0;}
+            else minecraft.player.displayClientMessage(Component.literal("Для нового семейства открой станок с пустой рукой"),true);
+            return true;
+        }
+        if(k.tech()){
+            if(in(6,27,331,135)){drag=true;return true;}
+            for(int i=0;i<7;i++)if(in(6+70*i,166,68,22))k=k.with(8,8+i);
+            for(int i=0;i<6;i++)if(in(6+82*i,192,80,26))node=i;
+            for(int j=0;j<Arsenal.options[node].length;j++)if(in(6+122*j,222,119,25))k=k.with(Arsenal.fields[node],j);
+            if(in(342,257,152,33)&&!k.equals(old)&&k.changes(old).stream().allMatch(this::have)){
+                PacketDistributor.sendToServer(new Order(2,pos,k.code(),old==null?-1:old.code()));onClose();
+            }
+            return true;
+        }
+        if(in(79,4,63,18)){patterns=!patterns;return true;}
         if(patterns){
             for(int i=0;i<Patterns.KITS.length;i++)if(in(12+240*(i%2),54+31*(i/2),232,26)){
                 k=Patterns.KITS[i];patterns=false;selected=8;zoom=1;return true;

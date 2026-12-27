@@ -148,8 +148,10 @@ final class View {
         var st=m.player.getMainHandItem();
         if(st.getItem() instanceof EnergyRifle rifle){
             var g=e.getGuiGraphics();
-            String label=rifle.charging(st,m.player.level().getGameTime())?"Перезарядка…":rifle.left(st)+" / "+rifle.spec.capacity;
-            int col=rifle.spec==Tech.Rifle.SPECTRUM?0xff63efff:0xffffaa61;
+            String label=rifle.charging(st,m.player.level().getGameTime())?"Перезарядка…":rifle.left(st)+" / "+Kit.from(st).cap();
+            if(rifle.spec==Tech.Rifle.RAIL&&!rifle.charging(st,m.player.level().getGameTime())
+                &&EnergyRifle.locked(st,m.player.level().getGameTime()))label="Разгон…";
+            int col=rifle.spec.kind==Tech.Kind.LASER?0xff63efff:0xffffaa61;
             g.drawString(m.font,label,g.guiWidth()-m.font.width(label)-12,g.guiHeight()-44,col,true);
             return;
         }

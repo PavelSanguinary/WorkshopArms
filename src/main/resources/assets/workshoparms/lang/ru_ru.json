@@ -205,5 +205,22 @@
  "item.workshoparms.spectrum": "Лазерная винтовка «Спектр»",
  "item.workshoparms.phoenix": "Плазменная винтовка «Феникс»",
  "death.attack.workshoparms.laser": "%1$s поражён лазером (%2$s)",
- "death.attack.workshoparms.plasma": "%1$s поражён плазмой (%2$s)"
+ "death.attack.workshoparms.plasma": "%1$s поражён плазмой (%2$s)",
+ "item.workshoparms.core_spectrum": "Корпус • Спектр",
+ "item.workshoparms.core_phoenix": "Корпус • Феникс",
+ "item.workshoparms.resonance": "Звуковая пушка «Резонанс»",
+ "item.workshoparms.core_resonance": "Корпус • Звуковая пушка «Резонанс»",
+ "item.workshoparms.railgun": "Рельсотрон «Пробой»",
+ "item.workshoparms.core_railgun": "Корпус • Рельсотрон «Пробой»",
+ "item.workshoparms.energy_mg": "Тяжёлый энергетический пулемёт",
+ "item.workshoparms.core_energy_mg": "Корпус • Тяжёлый энергетический пулемёт",
+ "item.workshoparms.plasma_shotgun": "Плазменный дробовик",
+ "item.workshoparms.core_plasma_shotgun": "Корпус • Плазменный дробовик",
+ "item.workshoparms.emp": "Электромагнитный пускатель",
+ "item.workshoparms.core_emp": "Корпус • Электромагнитный пускатель",
+ "item.workshoparms.cell0": "Накопитель",
+ "item.workshoparms.cell1": "Увеличенный накопитель",
+ "item.workshoparms.emitter0": "Излучатель",
+ "item.workshoparms.emitter1": "Длинный излучатель",
+ "death.attack.workshoparms.sonic": "%1$s • Резонанс (%2$s)"
 }
