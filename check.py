@@ -109,3 +109,33 @@ for prefix,count in (('fire',9),('mute',9),('load',3),('mag',3),('empty',3),('eq
  for j in range(count):assert prefix+str(j) in sounds
 for name in base:assert name.encode() in z.read('workshop/Fx.class')
 print('OK: audio event names in compiled registry')
+
+# Visual slice. Check the resources in the distributable, including scaled sight anchors.
+import struct
+for key in ('plate','heavy'):
+ for layer in (1,2):
+  image=z.read(a+f'textures/models/armor/{key}_layer_{layer}.png')
+  assert struct.unpack('>II',image[16:24])==(1024,512)
+ for slot in ('helm','vest','legs','boots'):
+  icon=z.read(a+f'textures/item/{key}_{slot}.png')
+  assert struct.unpack('>II',icon[16:24])==(32,32)
+def ak(key):
+ return get(a+'models/module/ak/'+key+'.json')['elements']
+for path in z.namelist():
+ if path.startswith((a+'models/module/ak/',a+'models/module/frame3_')) and path.endswith('.json'):
+  for e in get(path)['elements']:
+   for f in e['faces'].values():
+    assert all(0<=coord<=16 for coord in f['uv']),path
+for b in range(3):
+ for t,extension in enumerate((1.37,2.66,5.31)):
+  barrel=ak(f'barrel{b}{t}')
+  assert abs(max(e['to'][0] for e in barrel)-(17+3*b+extension))<.001
+ assert any(e['to'][1]==12.5 and e['from'][2]<8<e['to'][2] for e in ak(f'post{b}'))
+for i,h in enumerate((12.5,13.6,16.1,14)):
+ sight=ak(f'sight{i}')
+ if i:
+  assert any(e['faces']['up']['texture']=='#reticle' and abs(sum(v[1] for v in (e['from'],e['to']))/2-h)<.01 for e in sight)
+ for e in sight:
+  if e['faces']['up']['texture']!='#reticle':
+   assert not(e['from'][1]<h<e['to'][1] and e['from'][2]<8<e['to'][2])
+print('OK: alpha armor textures, AK UVs, muzzle and sight axes')

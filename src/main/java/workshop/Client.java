@@ -56,6 +56,7 @@ final class Client {
         return new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(ID,"module/"+key),ModelResourceLocation.STANDALONE_VARIANT);
     }
     static String[] layers(Kit k){
+        if(k.body()==3)return AkModels.layers(k);
         return new String[]{k.body()==0?"body"+k.paint():"frame"+k.body()+"_"+k.paint(),
             k.furniture()==0?"stock"+k.s()+k.paint():"trim"+k.furniture()+"s",
             k.feed()!=k.m()||k.furniture()==0?k.key(1):"trim"+k.furniture()+"m"+k.m(),
@@ -64,6 +65,7 @@ final class Client {
     }
     static void models(ModelEvent.RegisterAdditional e){
         var names=new java.util.HashSet<String>();
+        AkModels.register(names);
         for(int b=0;b<3;b++)for(int f=2;f<6;f++)names.add("mag"+b+f);
         for(int i=0;i<5184;i++)java.util.Collections.addAll(names,layers(Kit.decode(i)));
         for(int i=1;i<8;i++)for(int c=0;c<4;c++)names.add("frame"+i+"_"+c);
@@ -159,7 +161,7 @@ final class Client {
                 if(k.body()==5)ps.translate(-.61,0,0);
                 if(k.body()==1){ps.translate(-.36,.12,0);ps.scale(.68f,.82f,.77f);}
             }
-            if(i==3||i==5||i==6){
+            if(i==3||i==5||i==6||i==9){
                 ps.translate(.125f,0,0);ps.scale(k.barrelScale(),1,1);ps.translate(-.125f,0,0);
             }
             piece(keys[i],st,ps,buf,light,overlay);
