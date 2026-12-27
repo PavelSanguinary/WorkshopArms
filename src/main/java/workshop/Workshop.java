@@ -42,7 +42,7 @@ public class Workshop {
         }));
     }
     public Workshop(IEventBus bus){
-        MedicalGear.init(bus);Health.init();
+        MedicalGear.init(bus);Health.init();EnergyRifle.init();
         Factory.init(bus);Gear.init();
         for(int b=0;b<3;b++){
             part("barrel"+b,"Урон "+Kit.DAMAGE[b]+" • Карабин "+Kit.RANGE[b]+" бл.");
@@ -77,7 +77,7 @@ public class Workshop {
                     if(tab==5){out.accept(TABLE.get());out.accept(GUIDE.get());}
                     PARTS.forEach((key,supplier)->{
                         Item item=supplier.get();
-                        int group=item instanceof Special?0:item instanceof MedicalGear||Gear.index(item)>=0?3:item instanceof Supply?4:
+                        int group=item instanceof EnergyRifle||item instanceof Special?0:item instanceof MedicalGear||Gear.index(item)>=0?3:item instanceof Supply?4:
                             key.startsWith("ammo")||key.startsWith("mag")||key.equals("charge")?2:
                             item instanceof BlockItem||Arrays.asList(Factory.blanks).contains(key)?5:1;
                         if(tab==group)out.accept(item);

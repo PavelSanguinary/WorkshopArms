@@ -7,7 +7,7 @@ final class Trauma {
     static final String[] zones={"Голова","Туловище","Левая рука","Правая рука","Левая нога","Правая нога","Левая стопа","Правая стопа"};
     static final String[] wounds={"Порез","Прокол","Ушиб","Пулевое","Перелом","Ожог","Осколки"};
     static final String[] keys={"cut","pierce","bruise","bullet","fracture","burn","fragment"};
-    static final String[] armor={"fur","hide","bone","gambeson","mail","plate","light","heavy","tactical","assault","medic","engineer"};
+    static final String[] armor={"fur","hide","bone","gambeson","mail","plate","light","heavy","tactical","assault","medic","engineer","guard","advanced","marine","terminator"};
     static final String[] meds={"plantain","herbs","woodbrace","bandage","salve","tincture","splint","firstaid","painkiller","surgery","clot","stim","regen","nano"};
     static final String[] names={"Подорожник","Травяная повязка","Деревянная шина","Бинт","Мазь","Настойка","Шина","Аптечка","Обезболивающее","Меднабор","Гемостатик","Супер-шприц","Регенератор","Нанонабор"};
     static final String[] uses={"Порез или ушиб","Перевязка, лёгкие раны","Фиксация перелома","Остановить кровь","Ожог или ушиб","Ушиб или прокол","Лечить перелом","Раны мягких тканей","Временно снять боль","Глубокие раны","Остановить кровь","Все травмы зоны","Ускорить заживление","Полное лечение зоны"};
@@ -24,7 +24,7 @@ final class Trauma {
         v=Math.clamp(v,0,max);p.setProperty(k,""+v);return v;
     }
     static void configure(Properties p){
-        for(int i=0;i<armor.length;i++){
+        for(int i=0;i<Tech.FIRST;i++){
             for(int j=0;j<4;j++)config[offset(i)+j]=param(p,"armor."+armor[i]+"."+keys[j],base[i][j],100);
             config[offset(i)+4]=param(p,"armor."+armor[i]+".weightPercent",mass[i],50);
         }
@@ -112,7 +112,7 @@ final class Trauma {
         }
         return z;
     }
-    static boolean fits(int z,int set){return z<2||z>=4||set<6;}
+    static boolean fits(int z,int set){return z<2||z>=4||set<6||set>=Tech.FIRST;}
     static boolean can(int[] d,int z,int id){
         int a=z*10;
         if(id==3||id==10)return d[a+BLEED]>0;

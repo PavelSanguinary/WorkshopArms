@@ -39,7 +39,13 @@ print(len(rows),'production jobs verified')
 recipes=set()
 assert 'creative_regenerator' in items
 assert d+'recipe/creative_regenerator.json' not in z.namelist()
+tech_suits=('guard','advanced','marine','terminator')
+tech_items={k+'_'+slot for k in tech_suits for slot in ('helm','vest','legs','boots')}|{'spectrum','phoenix'}
+assert tech_items <= items and tech_items.isdisjoint(made)
 for s in items:
+ if s in tech_items:
+  assert d+'recipe/'+s+'.json' not in z.namelist()
+  continue
  if s.startswith('gun') or s in ('melee','night_optics','jetpack','creative_regenerator') or s in made:continue
  obj=get(d+'recipe/'+s+'.json')
  assert obj['result']['id']=='workshoparms:'+s
@@ -90,11 +96,11 @@ for k,v in base.items():
  for i,snd in enumerate(v['sounds']):assert sounds[k+'_v'+str(i)]['sounds']==[snd]
 assert z.read('AUDIO_LICENSES.md')
 for tag in ['bypasses_cooldown','is_projectile','panic_causes']:
- assert get('data/minecraft/tags/damage_type/'+tag+'.json')=={'replace':False,'values':['workshoparms:bullet']}
+ assert get('data/minecraft/tags/damage_type/'+tag+'.json')=={'replace':False,'values':['workshoparms:bullet','workshoparms:laser']+([] if tag=='bypasses_cooldown' else ['workshoparms:plasma'])}
 assert get('data/workshoparms/damage_type/bullet.json')['scaling']=='when_caused_by_living_non_player'
 for f in ('bypasses_armor','bypasses_invulnerability','bypasses_shield'):
  assert 'data/minecraft/tags/damage_type/'+f+'.json' not in z.namelist()
-print("OK: bullet-only cooldown tag, projectile classification, no armor/shield bypass")
+print("OK: bullet and laser cooldown tag, projectile classification, no armor/shield bypass")
 assert not any(x.endswith(('gui/ring.png','gui/dot.png')) for x in z.namelist())
 for k,h in enumerate([12.5,13.6,16.1,14]):
  model=get(a+f'models/module/sight{k}.json')
@@ -112,7 +118,7 @@ print('OK: audio event names in compiled registry')
 
 # Visual slice. Check the resources in the distributable, including scaled sight anchors.
 import struct
-for key in ('plate','heavy'):
+for key in ('plate','heavy')+tech_suits:
  for layer in (1,2):
   image=z.read(a+f'textures/models/armor/{key}_layer_{layer}.png')
   assert struct.unpack('>II',image[16:24])==(1024,512)
@@ -139,3 +145,14 @@ for i,h in enumerate((12.5,13.6,16.1,14)):
   if e['faces']['up']['texture']!='#reticle':
    assert not(e['from'][1]<h<e['to'][1] and e['from'][2]<8<e['to'][2])
 print('OK: alpha armor textures, AK UVs, muzzle and sight axes')
+
+for key in ('laser','plasma'):
+ assert get(d+'damage_type/'+key+'.json')['message_id']=='workshoparms.'+key
+for key in ('spectrum','phoenix'):
+ model=get(a+'models/item/'+key+'.json')
+ assert len(model['elements'])>30 and 'firstperson_righthand' in model['display']
+ assert all(0<=v<=16 for e in model['elements'] for f in e['faces'].values() for v in f['uv'])
+for loc in ('ru_ru','en_us'):
+ lang=get(a+'lang/'+loc+'.json')
+ for key in tech_items:assert lang['item.workshoparms.'+key]
+print('OK: 16 armor pieces, 2 rifles, damage registrations and creative-only supply')

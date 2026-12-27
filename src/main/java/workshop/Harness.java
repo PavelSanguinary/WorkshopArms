@@ -47,7 +47,7 @@ final class Harness extends RenderLayer<AbstractClientPlayer,PlayerModel<Abstrac
             ps.pushPose();getParentModel().body.translateAndRotate(ps);
             var chest=p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
             int n=chest.getItem() instanceof MedicalGear m?m.set:-1;
-            float z=switch(n){case 7,10,11->8.1f;case 6,8,1->6.2f;default->chest.isEmpty()?2.5f:3.6f;};
+            float z=switch(n){case 7,10,11,14,15->8.1f;case 12,13->5.6f;case 6,8,1->6.2f;default->chest.isEmpty()?2.5f:3.6f;};
             ps.translate(0,0,z/16);parts[0].render(ps,out,light,655360);if(s.bit(4))parts[3].render(ps,out,15728880,655360);ps.popPose();
         }
         if(s.eyes()>=0){

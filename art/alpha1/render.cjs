@@ -2,9 +2,9 @@
 const {PNG}=require('pngjs');
 const {assets,fs}=require('./materials.cjs');
 const load=path=>PNG.sync.read(fs.readFileSync(assets+'textures/'+path+'.png'));
-function armor(file){
+function armor(file,keys=null){
  const data=fs.readFileSync(file),parts=[];let pos=0;
- for(let n=0;n<48;n++){
+ for(let n=0;n<(keys?4*keys.length:48);n++){
   let part=[];
   while(!Number.isNaN(data.readFloatBE(pos))){
    let face=[];
@@ -17,8 +17,8 @@ function armor(file){
   pos+=4;parts.push(part);
  }
  if(pos!==data.length)throw Error('bad mesh length');
- return [5,7].map((n,i)=>{
-  let key=['plate','heavy'][i],tex=load('models/armor/'+key+'_layer_1');
+ return (keys?keys.map((_,i)=>i):[5,7]).map((n,i)=>{
+  let key=(keys||['plate','heavy'])[i],tex=load('models/armor/'+key+'_layer_1');
   return parts.slice(4*n,4*n+4).map(q=>q.map(face=>({face,tex})));
  });
 }

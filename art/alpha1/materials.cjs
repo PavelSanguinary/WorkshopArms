@@ -2,6 +2,12 @@ const {PNG}=require('pngjs');
 const fs=require('fs');
 const assets=__dirname+'/../../src/main/resources/assets/workshoparms/';
 const swatches={
+ ivory:'48434a 8e8780 c7c3b3 e6e5d8 fffef2',
+ cobalt:'0d192f 1d3455 28517e 477ab1 79baf2',
+ teal:'0b2939 145369 268f9a 52caca b2ffed',
+ ice:'056585 17b9cf 52f9fa 9affff efffff',
+ basalt:'0b0d14 1d1d29 343443 4e5261 71788c',
+ copper:'51251c 8a462e bf7143 e59b60 ffd49b',
  steel:'273449 455972 748ca5 a0b8ce d9ecfa',
  silver:'394c64 6b859d 9fb5cb c3d5e1 effaff',
  gold:'65391e a26026 d99b40 f2c76d fff1ad',
@@ -38,7 +44,7 @@ function pixelMap(w,h){
     a=stripe<6?3:stripe>42?1:2;
     if(stripe===1&&y<H*.32)a=4;
    }
-   if(name==='glass'){
+   if(name==='glass'||name==='ice'){
     a=y<H*.28?1:y<H*.52?2:y<H*.85?3:2;
     if([0,1,2,5,20,21].includes(x+y-Math.floor(W*.18)))a=4;
    }

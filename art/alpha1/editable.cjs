@@ -54,9 +54,12 @@ function exportModel(name,parts){
  const len=json.length+pad.length;
  fs.writeFileSync(out+'/'+name+'.glb',Buffer.concat([Buffer.from('glTF'),word(2),word(28+len+offset),word(len),Buffer.from('JSON'),json,pad,word(offset),Buffer.from('BIN\0'),...buffers]));
 }
+module.exports=exportModel;
+if(require.main===module){
 for(const [i,set] of armor(mesh).entries())exportModel(i?'Heavy':'Plate',Object.fromEntries(set.map((p,j)=>[['Helmet','Chest','Leggings','Boots'][j],p])));
 for(const [name,config] of Object.entries({AK_Walnut:{},AK_Optic:{paint:2,trim:0,rail:2,grip:1,feed:1,sight:2,b:2,tip:2},AK_Drum:{paint:1,trim:3,rail:1,aux:3,feed:3,sight:1,stock:0,b:0}})){
  const groups={};
  for(const q of gun(config))(groups[q.group]??=[]).push(q);
  exportModel(name,groups);
+}
 }
