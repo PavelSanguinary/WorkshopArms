@@ -14,7 +14,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
 import static workshop.Workshop.*;
 
-final class Gun extends Item {
+class Gun extends Item {
     final int b,m,s;
     Gun(Properties p,int b,int m,int s){
         super(p);this.b=b;this.m=m;this.s=s;

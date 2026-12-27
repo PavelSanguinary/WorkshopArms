@@ -28,7 +28,12 @@ final class Tech {
     }
     enum Rifle {
         SPECTRUM("spectrum",100,6,6,24,30,Kind.LASER),
-        PHOENIX("phoenix",60,12,18,8,50,Kind.PLASMA);
+        PHOENIX("phoenix",60,12,18,8,50,Kind.PLASMA),
+        RESONANCE("resonance",12,3,20,8,40,Kind.MELEE),
+        RAIL("railgun",140,16,30,4,60,Kind.BULLET),
+        SUPPORT("energy_mg",80,4,3,80,80,Kind.LASER),
+        SCATTER("plasma_shotgun",24,3,18,6,50,Kind.PLASMA),
+        EMP("emp",35,0,80,3,60,null);
         final String id;
         final int range,power,interval,capacity,reload;
         final Kind kind;

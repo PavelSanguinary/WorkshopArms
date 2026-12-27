@@ -48,7 +48,7 @@ final class Client {
                 if(renderer==null)renderer=new Renderer(Minecraft.getInstance());
                 return renderer;
             }
-        },java.util.stream.Stream.concat(GUNS.stream().map(x->x.get()),java.util.stream.Stream.of(MELEE.get())).toArray(Item[]::new));
+        },java.util.stream.Stream.concat(GUNS.stream().map(x->x.get()),java.util.stream.Stream.concat(java.util.stream.Stream.of(MELEE.get()),java.util.Arrays.stream(Tech.Rifle.values()).map(r->part(r.id)))).toArray(Item[]::new));
     }
     private static final HashMap<String,ModelResourceLocation> IDS=new HashMap<>();
     static ModelResourceLocation id(String key){return IDS.computeIfAbsent(key,Client::location);}
@@ -56,6 +56,7 @@ final class Client {
         return new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(ID,"module/"+key),ModelResourceLocation.STANDALONE_VARIANT);
     }
     static String[] layers(Kit k){
+        if(k.tech())return Arsenal.layers(k);
         if(k.body()==3)return AkModels.layers(k);
         return new String[]{k.body()==0?"body"+k.paint():"frame"+k.body()+"_"+k.paint(),
             k.furniture()==0?"stock"+k.s()+k.paint():"trim"+k.furniture()+"s",
@@ -65,7 +66,7 @@ final class Client {
     }
     static void models(ModelEvent.RegisterAdditional e){
         var names=new java.util.HashSet<String>();
-        AkModels.register(names);
+        AkModels.register(names);Arsenal.register(names);
         for(int b=0;b<3;b++)for(int f=2;f<6;f++)names.add("mag"+b+f);
         for(int i=0;i<5184;i++)java.util.Collections.addAll(names,layers(Kit.decode(i)));
         for(int i=1;i<8;i++)for(int c=0;c<4;c++)names.add("frame"+i+"_"+c);
@@ -91,7 +92,7 @@ final class Client {
                 PacketDistributor.sendToServer(new Order(5,BlockPos.ZERO,Blade.read(p.getMainHandItem()).code(),p.getInventory().selected));
             }return;
         }
-        if(m.player!=null&&e.isAttack()&&(m.player.getMainHandItem().getItem() instanceof Gun||m.player.getMainHandItem().getItem() instanceof EnergyRifle)){
+        if(m.player!=null&&e.isAttack()&&m.player.getMainHandItem().getItem() instanceof Gun){
             e.setCanceled(true);e.setSwingHand(false);
             if(m.screen==null)attackQueued=true;
         }
@@ -102,9 +103,11 @@ final class Client {
         var st=p.getMainHandItem();
         if(st.getItem() instanceof EnergyRifle rifle){
             int left=rifle.left(st);
-            if(load&&left==rifle.spec.capacity)return;
+            if(p.getCooldowns().isOnCooldown(rifle)||load&&left==Kit.from(st).cap())return;
             PacketDistributor.sendToServer(new Order(load?1:0,BlockPos.ZERO,rifle.spec.ordinal(),p.getInventory().selected));
-            delay=rifle.spec.delay(load,left);
+            Kit build=Kit.from(st);
+            delay=load||left==0?build.reload():build.delay();
+            if(!load&&left>0){recoil=.012f*Math.max(1,build.kick()-build.grip()-build.rail());p.setXRot(p.getXRot()-recoil*12);}
             return;
         }
         if(!(st.getItem() instanceof Gun g))return;
@@ -172,7 +175,7 @@ final class Client {
                 ps.translate(.125f,0,0);ps.scale(k.barrelScale(),1,1);ps.translate(-.125f,0,0);
             }
             piece(keys[i],st,ps,buf,light,overlay);
-            if(i==3&&frame!=null&&k.tip()!=2)ShotView.flash(k,frame,ps,buf);
+            if(!k.tech()&&i==3&&frame!=null&&k.tip()!=2)ShotView.flash(k,frame,ps,buf);
             ps.popPose();
         }
     }

@@ -148,6 +148,7 @@ final class Health {
     }
     static int classify(DamageSource s,Contact c){
         if(EnergyRifle.kind(s)!=null)return 5;
+        if(s.getMsgId().equals("workshoparms.sonic"))return 2;
         if(c!=null&&c.bullet)return 3;
         if(s.is(DamageTypeTags.IS_EXPLOSION))return 6;
         if(s.is(DamageTypeTags.IS_FIRE))return 5;

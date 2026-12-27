@@ -41,6 +41,10 @@ assert 'creative_regenerator' in items
 assert d+'recipe/creative_regenerator.json' not in z.namelist()
 tech_suits=('guard','advanced','marine','terminator')
 tech_items={k+'_'+slot for k in tech_suits for slot in ('helm','vest','legs','boots')}|{'spectrum','phoenix'}
+rifles=['spectrum', 'phoenix', 'resonance', 'railgun', 'energy_mg', 'plasma_shotgun', 'emp']
+tech_items.update(rifles)
+tech_items.update("core_"+k for k in rifles)
+tech_items.update(["cell0","cell1","emitter0","emitter1"])
 assert tech_items <= items and tech_items.isdisjoint(made)
 for s in items:
  if s in tech_items:
@@ -148,11 +152,12 @@ print('OK: alpha armor textures, AK UVs, muzzle and sight axes')
 
 for key in ('laser','plasma'):
  assert get(d+'damage_type/'+key+'.json')['message_id']=='workshoparms.'+key
-for key in ('spectrum','phoenix'):
- model=get(a+'models/item/'+key+'.json')
- assert len(model['elements'])>30 and 'firstperson_righthand' in model['display']
- assert all(0<=v<=16 for e in model['elements'] for f in e['faces'].values() for v in f['uv'])
+for key in rifles:
+ assert get(a+'models/item/'+key+'.json')['parent']=='builtin/entity'
+ for suffix in ('','0','1'):
+  model=get(a+'models/module/tech/'+key+suffix+'.json')
+  assert model['elements'] and all(0<=v<=16 for e in model['elements'] for f in e['faces'].values() for v in f['uv'])
 for loc in ('ru_ru','en_us'):
  lang=get(a+'lang/'+loc+'.json')
  for key in tech_items:assert lang['item.workshoparms.'+key]
-print('OK: 16 armor pieces, 2 rifles, damage registrations and creative-only supply')
+print('OK: 16 armor pieces, 7 modular guns, damage registrations and creative-only supply')

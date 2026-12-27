@@ -205,5 +205,22 @@
  "item.workshoparms.spectrum": "Spectrum Laser Rifle",
  "item.workshoparms.phoenix": "Phoenix Plasma Rifle",
  "death.attack.workshoparms.laser": "%1$s was hit by a laser from %2$s",
- "death.attack.workshoparms.plasma": "%1$s was hit by plasma from %2$s"
+ "death.attack.workshoparms.plasma": "%1$s was hit by plasma from %2$s",
+ "item.workshoparms.core_spectrum": "Receiver • Spectrum",
+ "item.workshoparms.core_phoenix": "Receiver • Phoenix",
+ "item.workshoparms.resonance": "Resonance Cannon",
+ "item.workshoparms.core_resonance": "Receiver • Resonance Cannon",
+ "item.workshoparms.railgun": "Breach Railgun",
+ "item.workshoparms.core_railgun": "Receiver • Breach Railgun",
+ "item.workshoparms.energy_mg": "Heavy Energy MG",
+ "item.workshoparms.core_energy_mg": "Receiver • Heavy Energy MG",
+ "item.workshoparms.plasma_shotgun": "Plasma Shotgun",
+ "item.workshoparms.core_plasma_shotgun": "Receiver • Plasma Shotgun",
+ "item.workshoparms.emp": "EMP Launcher",
+ "item.workshoparms.core_emp": "Receiver • EMP Launcher",
+ "item.workshoparms.cell0": "Cell",
+ "item.workshoparms.cell1": "Large cell",
+ "item.workshoparms.emitter0": "Emitter",
+ "item.workshoparms.emitter1": "Long emitter",
+ "death.attack.workshoparms.sonic": "%1$s • Резонанс (%2$s)"
 }

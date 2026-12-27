@@ -35,7 +35,7 @@ public class TechChecks {
             }
         }
         assert !Trauma.fits(2,7);
-        for(var rifle:Tech.Rifle.values()){
+        for(var rifle:new Tech.Rifle[]{Tech.Rifle.SPECTRUM,Tech.Rifle.PHOENIX}){
             boolean laser=rifle==Tech.Rifle.SPECTRUM;
             assert rifle.capacity==(laser?24:8)&&rifle.range==(laser?100:60)&&rifle.power==(laser?6:12);
             assert rifle.remaining(-1)==rifle.capacity&&rifle.remaining(999)==0;
