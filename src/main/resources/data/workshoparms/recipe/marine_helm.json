@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:heavy_helm"
+  },
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "workshoparms:relic_4"
+  },
+  {
+   "item": "minecraft:netherite_ingot"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:marine_helm",
+  "count": 1
+ }
+}

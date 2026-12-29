@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#workshoparms:expeditions",
+  "start_pool": "workshoparms:energy_complex",
+  "size": 1,
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "start_height": {
+    "absolute": -11
+  },
+  "max_distance_from_center": 64,
+  "use_expansion_hack": false,
+  "spawn_overrides": {},
+  "liquid_settings": "ignore_waterlogging"
+}

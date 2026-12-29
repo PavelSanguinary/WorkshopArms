@@ -5,6 +5,14 @@ import static workshop.Prognosis.*;
 public class CareChecks{
  public static void main(String[] args){
   int[] d=new int[SIZE];
+  assert !validEdit(0,8,0,50)&&!validEdit(0,0,8,50)&&!validEdit(0,0,0,0)&&!validEdit(0,0,0,101)&&!validEdit(4,0,0,50);
+  editWound(d,0,4,100);assert d[4]==100&&d[NAUSEA]>0;
+  editWound(d,3,BLEED,77);assert d[30]==77&&d[37]==77;
+  d[38]=20;d[39]=50;d[COOLDOWN]=10;
+  clearZone(d,3);for(int i=30;i<40;i++)assert d[i]==0;
+  assert d[4]==100&&d[NAUSEA]>0&&d[COOLDOWN]==10;
+  clearZone(d,0);for(int n:d)assert n==0;
+  Arrays.fill(d,100);clear(d);for(int n:d)assert n==0;
   d[0]=34;headInjury(d,30);assert d[NAUSEA]==0;
   d[0]=35;headInjury(d,8);assert d[NAUSEA]==4;
   tick(d,false);headInjury(d,20);assert d[NAUSEA]==3;

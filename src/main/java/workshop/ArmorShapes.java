@@ -31,6 +31,15 @@ final class ArmorShapes implements IClientItemExtensions {
         for(String name:new String[]{"head","hat","body","left_arm","right_arm","left_leg","right_leg"})mesh.getRoot().addOrReplaceChild(name,CubeListBuilder.create(),PartPose.ZERO);
         var root=mesh.getRoot();var h=root.getChild("head");var b=root.getChild("body");
         root.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);
+        if(slot==EquipmentSlot.LEGS)LegCoverage.add(root);
+        if(n>=Tech.FIRST){
+            TechArmor.build(root,n,slot,slim);
+            return new HumanoidModel<>(LayerDefinition.create(mesh,256,128).bakeRoot());
+        }
+        if(n==5||n==7){
+            AlphaArmor.build(root,n,slot,slim);
+            return new HumanoidModel<>(LayerDefinition.create(mesh,256,128).bakeRoot());
+        }
         if(slot==EquipmentSlot.HEAD){
             // Open face, layered crown and temples. No second vanilla helmet shell.
             box(h,"crown",0,-4.5f,-9,-4.5f,9,2,9);

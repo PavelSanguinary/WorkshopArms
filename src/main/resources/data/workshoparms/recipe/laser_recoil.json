@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:relic_4"
+  },
+  {
+   "item": "minecraft:piston"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:laser_recoil",
+  "count": 1
+ }
+}

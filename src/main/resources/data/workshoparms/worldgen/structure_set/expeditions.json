@@ -1,0 +1,34 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 13474537,
+    "spacing": 26,
+    "separation": 11
+  },
+  "structures": [
+    {
+      "structure": "workshoparms:military_bunker",
+      "weight": 6
+    },
+    {
+      "structure": "workshoparms:robotic_complex",
+      "weight": 5
+    },
+    {
+      "structure": "workshoparms:bio_lab",
+      "weight": 5
+    },
+    {
+      "structure": "workshoparms:energy_complex",
+      "weight": 4
+    },
+    {
+      "structure": "workshoparms:research_center",
+      "weight": 4
+    },
+    {
+      "structure": "workshoparms:unknown_site",
+      "weight": 3
+    }
+  ]
+}

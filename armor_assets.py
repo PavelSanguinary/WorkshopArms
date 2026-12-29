@@ -61,6 +61,7 @@ for end in np.flatnonzero(np.isnan(data)):
  parts.append(data[start:end].reshape(-1,4,5));start=end+1
 assert len(parts)==48
 for n,key in enumerate(ids):
+ if key in ("plate","heavy"):continue  # Exported by art/alpha1
  tex=atlas(n)
  for layer in [1,2]:tex.save(a/f'textures/models/armor/{key}_layer_{layer}.png')
  group=parts[n*4:n*4+4];x=30+346*(n%4);y=98+n//4*450

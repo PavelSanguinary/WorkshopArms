@@ -1,0 +1,2 @@
+OK: 32 atlases; every new face opaque; prior pixels unchanged
+576 views: exposed reference-skin pixels 0; old 576 views: 6400009 (includes exposed calves when boots absent).

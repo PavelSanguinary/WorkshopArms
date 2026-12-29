@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "minecraft:diamond_axe"
+  },
+  {
+   "item": "minecraft:chain"
+  },
+  {
+   "item": "minecraft:chain"
+  },
+  {
+   "item": "workshoparms:relic_0"
+  },
+  {
+   "item": "minecraft:piston"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:chain_cleaver",
+  "count": 1
+ }
+}

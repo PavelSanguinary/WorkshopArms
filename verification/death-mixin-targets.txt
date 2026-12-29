@@ -1,0 +1,5 @@
+NeoForge 21.1.172 patched client bytecode
+OK: death rotation field
+OK: base draw
+OK: layer gate
+OK: LivingEntity handleEntityEvent and event 60

@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:relic_3"
+  },
+  {
+   "item": "minecraft:nether_star"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  },
+  {
+   "item": "minecraft:obsidian"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:sun_core",
+  "count": 1
+ }
+}

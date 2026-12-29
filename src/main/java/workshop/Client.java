@@ -27,7 +27,7 @@ final class Client {
     static boolean attackQueued,meleeHeld;
     static float recoil;
     static void init(IEventBus bus){
-        VisualCare.init();HitView.init(bus);GearClient.init(bus);bus.addListener(Client::extensions);
+        VisualCare.init();TechView.init();DeathView.init();HitView.init(bus);GearClient.init(bus);bus.addListener(Client::extensions);
         bus.addListener(ArmorShapes::install);
         bus.addListener(Client::models);
         bus.addListener((RegisterKeyMappingsEvent e)->{e.register(AMMO);e.register(HEALTH);e.register(RELOAD);e.register(EFFECTS);e.register(OPTIC);e.register(AUX);});
@@ -48,7 +48,7 @@ final class Client {
                 if(renderer==null)renderer=new Renderer(Minecraft.getInstance());
                 return renderer;
             }
-        },java.util.stream.Stream.concat(GUNS.stream().map(x->x.get()),java.util.stream.Stream.of(MELEE.get())).toArray(Item[]::new));
+        },java.util.stream.Stream.concat(GUNS.stream().map(x->x.get()),java.util.stream.Stream.concat(java.util.stream.Stream.of(MELEE.get()),java.util.Arrays.stream(Tech.Rifle.values()).map(r->part(r.id)))).toArray(Item[]::new));
     }
     private static final HashMap<String,ModelResourceLocation> IDS=new HashMap<>();
     static ModelResourceLocation id(String key){return IDS.computeIfAbsent(key,Client::location);}
@@ -56,6 +56,8 @@ final class Client {
         return new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(ID,"module/"+key),ModelResourceLocation.STANDALONE_VARIANT);
     }
     static String[] layers(Kit k){
+        if(k.tech())return Arsenal.layers(k);
+        if(k.body()==3)return AkModels.layers(k);
         return new String[]{k.body()==0?"body"+k.paint():"frame"+k.body()+"_"+k.paint(),
             k.furniture()==0?"stock"+k.s()+k.paint():"trim"+k.furniture()+"s",
             k.feed()!=k.m()||k.furniture()==0?k.key(1):"trim"+k.furniture()+"m"+k.m(),
@@ -64,6 +66,7 @@ final class Client {
     }
     static void models(ModelEvent.RegisterAdditional e){
         var names=new java.util.HashSet<String>();
+        AkModels.register(names);Arsenal.register(names);
         for(int b=0;b<3;b++)for(int f=2;f<6;f++)names.add("mag"+b+f);
         for(int i=0;i<5184;i++)java.util.Collections.addAll(names,layers(Kit.decode(i)));
         for(int i=1;i<8;i++)for(int c=0;c<4;c++)names.add("frame"+i+"_"+c);
@@ -96,15 +99,32 @@ final class Client {
     }
     static void shoot(Minecraft mc,boolean load){
         var p=mc.player;
-        if(p==null||p.isSpectator()||delay>0||!mc.isWindowActive()||!mc.mouseHandler.isMouseGrabbed())return;
+        if(p==null||p.isSpectator()||delay>0||View.reload>0||!mc.isWindowActive()||!mc.mouseHandler.isMouseGrabbed())return;
         var st=p.getMainHandItem();
+        if(st.getItem() instanceof EnergyRifle rifle){
+            int left=rifle.left(st);
+            if(EnergyRifle.locked(st,p.level().getGameTime())||load&&left==Kit.from(st).cap())return;
+            // Vanilla rotation packets are processed before the shot on the same connection.
+            // Send the current aim before applying the local recoil.
+            if(!load&&left>0&&rifle.spec.kind==Tech.Kind.LASER)
+                p.connection.send(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot(
+                    p.getYRot(),p.getXRot(),p.onGround()));
+            PacketDistributor.sendToServer(new Order(load?1:0,BlockPos.ZERO,rifle.spec.ordinal(),p.getInventory().selected));
+            Kit build=Kit.from(st);
+            boolean empty=!p.getAbilities().instabuild&&p.getInventory().countItem(part(TechAmmo.of(rifle.spec).id))==0;
+            delay=load||left==0?(empty?6:Math.max(1,Health.reload(p,build))):build.delay();
+            if(!load&&left>0){recoil=.012f*build.techKick();p.setXRot(Math.max(-89.9f,p.getXRot()-recoil*12));}
+            return;
+        }
         if(!(st.getItem() instanceof Gun g))return;
         var k=Kit.from(st);
         PacketDistributor.sendToServer(new Order(load?1:0,BlockPos.ZERO,View.aim>.75f?1:0,0));
         if(load||(!p.getAbilities().instabuild&&g.rounds(st)==0)){
-            if(g.rounds(st)<k.cap()&&(p.getAbilities().instabuild||p.getInventory().countItem(part(Ammo.key(g.b,Ammo.type(st))))>0))
-                delay=View.total=View.reload=Health.reload(p,k);
-            else delay=8;
+            if(g.rounds(st)<k.cap()&&(p.getAbilities().instabuild||p.getInventory().countItem(part(Ammo.key(g.b,Ammo.type(st))))>0)){
+                // Predict immediately for responsive input; server Signal corrects the duration/start.
+                delay=Math.max(1,Health.reload(p,k));
+                View.beginReload(p,k.code(),delay,p.level().getGameTime());
+            }else delay=8;
             return;
         }
         delay=k.delay();
@@ -157,11 +177,12 @@ final class Client {
                 if(k.body()==5)ps.translate(-.61,0,0);
                 if(k.body()==1){ps.translate(-.36,.12,0);ps.scale(.68f,.82f,.77f);}
             }
-            if(i==3||i==5||i==6){
+            if(i==3||i==5||i==6||i==9){
                 ps.translate(.125f,0,0);ps.scale(k.barrelScale(),1,1);ps.translate(-.125f,0,0);
             }
             piece(keys[i],st,ps,buf,light,overlay);
-            if(i==3&&frame!=null&&k.tip()!=2)ShotView.flash(k,frame,ps,buf);
+            if(k.tech()&&i==3&&frame!=null)TechView.capture(k,frame,ps,first);
+            if(!k.tech()&&i==3&&frame!=null&&k.tip()!=2)ShotView.flash(k,frame,ps,buf);
             ps.popPose();
         }
     }

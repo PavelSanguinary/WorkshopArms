@@ -12,7 +12,11 @@ import static workshop.Prognosis.*;
 
 final class HealthScreen extends Screen {
     int selected,mx,my;
-    boolean effects;
+    boolean effects,editing,adjusting;
+    int woundType,severity=50;
+    boolean creative(){return minecraft.player!=null&&minecraft.player.isCreative();}
+    int tabs(){return creative()?3:2;}
+    int tabWidth(){return creative()?82:124;}
     float scale,x0,y0;
     static final int[][] POS={{58,52,40,40},{58,94,40,60},{100,94,19,60},{37,94,19,60},{79,156,19,44},{58,156,19,44},{79,202,19,16},{58,202,19,16}};
     HealthScreen(){super(Component.literal("Здоровье"));}
@@ -50,10 +54,11 @@ final class HealthScreen extends Screen {
         g.fill(0,0,564,340,BG);g.fill(0,0,4,27,OK);g.fill(8,32,149,332,TILE);
         print(g,"WA   /   ЗДОРОВЬЕ",13,10,TXT);
         print(g,"HP  "+number(p.getHealth())+" / "+number(p.getMaxHealth()),157,10,OK);
-        for(int i=0;i<2;i++){
-            int u=287+i*124;boolean active=effects==(i==1);
-            g.fill(u,4,u+121,25,active?BORDER:TILE);
-            print(g,i==0?"Раны и лечение":"Штрафы и сроки",u+12,10,active?ACC:TXT);
+        if(!creative()){editing=false;adjusting=false;}
+        for(int i=0;i<tabs();i++){
+            int u=287+i*tabWidth();boolean active=editing?i==2:effects?i==1:i==0;
+            g.fill(u,4,u+tabWidth()-3,25,active?BORDER:TILE);
+            fit(g,i==0?"Раны и лечение":i==1?"Штрафы и сроки":"Редактор",u+5,10,tabWidth()-12,active?ACC:TXT);
         }
         print(g,"×",548,10,TXT);
         print(g,"СОСТОЯНИЕ",17,38,DIM);
@@ -85,8 +90,40 @@ final class HealthScreen extends Screen {
             penalty==0?"Нет штрафа зоны":selected==1?"Истощение +"+number(penalty*.008)+"/с":
             selected<4?"Атака −"+number(penalty*.5)+"%":"Ходьба −"+number(penalty*.5)+"%";
         fit(g,impact,15,298,127,penalty>0?ACC:TXT);print(g,"H • закрыть",15,315,DIM);
-        if(effects)penalties(g,d);else treatment(g,d);
+        if(editing&&creative())editor(g,d);else if(effects)penalties(g,d);else treatment(g,d);
         ps.popPose();ps.popPose();
+    }
+    void editor(GuiGraphics g,int[] d){
+        g.fill(287,32,556,332,TILE);
+        print(g,"РЕДАКТОР • ТВОРЧЕСКИЙ РЕЖИМ",294,39,ACC);
+        fit(g,"Зона: "+zones[selected]+"  •  "+(100-damage(d,selected))+"%",294,55,253,OK);
+        print(g,"Тип ранения",294,73,DIM);
+        for(int i=0;i<=BLEED;i++){
+            int u=294+i%2*131,v=86+i/2*18;
+            button(g,u,v,126,16,i==BLEED?"Кровотечение":wounds[i],i==woundType?OK:TXT,i==woundType);
+        }
+        String label=woundType==BLEED?"Длительность крови: "+severity+" с":"Тяжесть: "+severity+" / 100";
+        print(g,label,294,164,ACC);
+        g.fill(295,179,548,184,BORDER);
+        int knob=295+(severity-1)*252/99;
+        g.fill(295,179,knob+1,184,OK);g.fill(knob-2,175,knob+3,188,ACC);
+        button(g,294,196,254,23,"Нанести повреждение",BAD,false);
+        button(g,294,224,254,23,"Лечить выбранную зону",OK,false);
+        button(g,294,252,254,23,"Полное лечение (включая HP)",OK,false);
+        button(g,294,280,254,23,"Случайные повреждения (3 зоны)",ACC,false);
+        fit(g,woundType==BLEED?"Кровотечение создаёт порез, если зона здорова":"Выбранная рана получит заданную тяжесть",294,308,252,DIM);
+        fit(g,"Зональные правки не меняют общие HP",294,319,252,DIM);
+    }
+    void button(GuiGraphics g,int x,int y,int w,int h,String label,int color,boolean active){
+        g.fill(x,y,x+w,y+h,active?0xff1c3837:inside(x,y,w,h)?BORDER:BG);
+        if(active)g.renderOutline(x,y,w,h,color);
+        fit(g,label,x+5,y+(h-8)/2,w-10,color);
+    }
+    void adjustSeverity(){
+        severity=Math.clamp(1+Math.round((mx-295)*99f/252),1,100);
+    }
+    void editAction(int action){
+        PacketDistributor.sendToServer(new HealthNet.Edit(action,selected,woundType,severity));
     }
     void treatment(GuiGraphics g,int[] d){
         int a=selected*10,n=damage(d,selected);boolean med=medic();int[] cfg=HealthNet.display;
@@ -209,9 +246,18 @@ final class HealthScreen extends Screen {
     public boolean mouseClicked(double x,double y,int button){
         if(button!=0)return false;cursor(x,y);
         if(inside(538,0,26,27)){onClose();return true;}
-        if(inside(287,4,245,22)){effects=mx>=411;return true;}
+        if(inside(287,4,245,22)){
+            int tab=(mx-287)/tabWidth();
+            effects=tab==1;editing=creative()&&tab==2;return true;
+        }
         for(int z=0;z<8;z++){
             int[] a=POS[z];if(inside(a[0],a[1],a[2],a[3])||inside(154,32+z*38,128,34)){selected=z;effects=false;return true;}
+        }
+        if(editing&&creative()){
+            for(int i=0;i<=BLEED;i++)if(inside(294+i%2*131,86+i/2*18,126,16)){woundType=i;return true;}
+            if(inside(294,175,255,14)){adjusting=true;adjustSeverity();return true;}
+            for(int i=0;i<4;i++)if(inside(294,196+i*28,254,23)){editAction(i);return true;}
+            return false;
         }
         if(effects)return true;
         var d=HealthNet.body;
@@ -221,6 +267,14 @@ final class HealthScreen extends Screen {
             return true;
         }
         return false;
+    }
+    public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(button==0&&adjusting&&editing&&creative()){cursor(x,y);adjustSeverity();return true;}
+        return super.mouseDragged(x,y,button,dx,dy);
+    }
+    public boolean mouseReleased(double x,double y,int button){
+        if(button==0&&adjusting){adjusting=false;return true;}
+        return super.mouseReleased(x,y,button);
     }
     public boolean keyPressed(int key,int scan,int mods){
         if(Client.HEALTH.matches(key,scan)){onClose();return true;}

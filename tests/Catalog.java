@@ -14,7 +14,8 @@ public class Catalog implements VertexConsumer{
  static void put(float f){try{data.writeFloat(f);}catch(Exception e){throw new RuntimeException(e);}}
  public static void main(String[] args)throws Exception{
   Catalog buf=new Catalog();
-  for(int n=0;n<12;n++)for(EquipmentSlot slot:new EquipmentSlot[]{EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET}){
+  boolean tech=args.length>0&&args[0].equals("tech");
+  for(int n=tech?12:0;n<(tech?16:12);n++)for(EquipmentSlot slot:new EquipmentSlot[]{EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET}){
    var m=ArmorShapes.make(n,slot,false);m.leftArm.setPos(5,2,0);m.rightArm.setPos(-5,2,0);
    m.leftLeg.setPos(1.9f,12,0);m.rightLeg.setPos(-1.9f,12,0);
    for(var part:new ModelPart[]{m.head,m.body,m.leftArm,m.rightArm,m.leftLeg,m.rightLeg})part.render(new PoseStack(),buf,0,0);

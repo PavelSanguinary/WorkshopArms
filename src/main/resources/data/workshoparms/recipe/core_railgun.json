@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "minecraft:comparator"
+  },
+  {
+   "item": "minecraft:diamond"
+  },
+  {
+   "item": "workshoparms:relic_1"
+  },
+  {
+   "item": "minecraft:netherite_ingot"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:core_railgun",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "minecraft:blaze_powder"
+  },
+  {
+   "item": "minecraft:magma_cream"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:ammo_plasma",
+  "count": 8
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "minecraft:note_block"
+  },
+  {
+   "item": "minecraft:copper_ingot"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:ammo_sonic",
+  "count": 8
+ }
+}

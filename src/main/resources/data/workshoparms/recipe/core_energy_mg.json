@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "minecraft:comparator"
+  },
+  {
+   "item": "minecraft:diamond"
+  },
+  {
+   "item": "workshoparms:relic_0"
+  },
+  {
+   "item": "minecraft:diamond_block"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:core_energy_mg",
+  "count": 1
+ }
+}

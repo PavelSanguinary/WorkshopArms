@@ -43,6 +43,11 @@ final class ShotView {
         if(level==null||mc.player==null)return;
         long now=level.getGameTime();
         if(now!=stamp){stamp=now;left=budget[quality];}
+        if(s.kit()>=Arsenal.BASE){
+            var kit=Arsenal.read(s.kit());
+            if(kit!=null)TechView.accept(level,s,kit.rifle());
+            return;
+        }
         if(level.getEntity(s.shooter()) instanceof Player p && p.getMainHandItem().getItem() instanceof Gun){
             var state=Motion.state(p);
             var last=flashes.get(state.frame);

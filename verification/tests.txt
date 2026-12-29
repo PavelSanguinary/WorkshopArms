@@ -1,38 +1,72 @@
+AlphaChecks
+OK: 995328 AK selections, 68 models, both skins and armor slots
+ArmorChecks
+OK: harness layers, full set defaults, medic power
+OK: 96 armor models, 6 rotations, 10632 transformed cubes
+ArsenalChecks
+OK: 2016 stock + 576 boosted tech builds, 7 profiles, delta refunds, 36 layers
 CareChecks
 OK: 1200 recovery, penalty and sprint simulations; nausea onset/expiry, painkiller, tracer bounds and center exclusion
-TraumaChecks
-OK: 96 resistance cases, heavy armor fist reduction
-OK: two queue owners, capacity, repeat, 999 engineer durations
-OK: 384 armor cases, 112 treatment scenarios, pain, stabilization, bleeding, natural healing, config limits
-GunPoseChecks
-670230 poses, min 0.494 mean 0.58571565 max reach 11.12045 bad 0
+DeathChecks
+OK: 502 material samples, 200 death packet round trips, sprite fade and bounds
+DoomChecks
+OK: 33401 unique crater cells, 100-block sphere boundary, global budgets, normal blast unchanged
+FallChecks
+OK: fall category, partial/mixed sets, post-enchantment damage, configured protection
 FeedChecks
 Feed: 9882 compatible, 5670 incompatible. Blocks 100..275
+GripChecks
+OK: 31680 grip requests, 3224 builds allow both manual modes
+GunPoseChecks
+670230 poses, min 0.494 mean 0.58571565 max reach 11.12045 bad 0
+HitChecks
+OK: 13048 directed rays, 72 headings, front/back/side, crouch, stride, swim, aim, translated bases
+Synthetic only: 160000 moving body builds + casts in 300.7 ms, 138540 intersections
 KitChecks
 OK: launch edges, ammo, cooldown and spectator gates
 OK: 11 attack profiles, charge thresholds, animation curves
 OK: 10560 melee builds and switches
 OK: 1990656 kits, 405422 part selections and refund lists
+LeggingChecks
+OK: 288 posed leggings, skin-overlay enclosure, UV bounds, slot isolation
 PhysicsChecks
 OK: 1216134 mount trials; 2592000 segment lengths; limits, damping and weight
-RoundTrip
-OK: 10560 binary NBT round trips; 14 patterns; sight height
-StrikeChecks
-WA: 10560 durability, repair, conversion, 3D part indices, combo and charge thresholds
-GripChecks
-OK: 31680 grip requests, 3224 builds allow both manual modes
 ShotChecks
 OK: 216 local barrel anchors and observer distances
-ArmorChecks
-OK: harness layers, full set defaults, medic power
-OK: 96 armor models, 6 rotations, 10008 transformed cubes
-HitChecks
-OK: 13048 directed rays, 72 headings, front/back/side, crouch, stride, swim, aim, translated bases
-Synthetic only: 160000 moving body builds + casts in 239.8 ms, 138540 intersections
-182 items
+StrikeChecks
+WA: 10560 durability, repair, conversion, 3D part indices, combo, shortened cooldowns and cone bounds
+OK: melee expansion, category widths, blocked rays, range, rear rejection, nearest target and exact body zone
+SunChecks
+OK: Sunfall falloff, trajectory, 325 pulse packets
+TechAimChecks
+OK: 3960 coupled projection / camera cases, shot alignment guard
+TechAmmoChecks
+OK: 7 ammo profiles, 5929 magazine transfers
+TechBalanceChecks
+OK: 30 unarmored/zonal damage calculations, laser time gates (no reload)
+TechChecks
+OK: 160 zonal ratings, 16/20/26/30 armor points and AP scaling, 32 meshes, legacy config and weapon timing
+TechMuzzleChecks
+OK: 300 projection conversions, 280 muzzle positions (7 profiles and 2 barrels)
+TraumaChecks
+OK: 96 resistance cases, heavy armor fist reduction
+OK: two queue owners, capacity, repeat, 999 engineer durations
+OK: 384 armor cases, 112 treatment scenarios, pain, stabilization, bleeding, natural healing, config limits
+RoundTrip
+OK: 10560 binary NBT round trips; 14 patterns; sight height
+235 items
 74 production jobs verified
-93 recipes 223 modules
+129 recipes 223 modules
 OK: particle and sound links
-OK: bullet-only cooldown tag, projectile classification, no armor/shield bypass
+OK: 10 Techguns positional banks, WA firing lock
+OK: bullet and laser cooldown tag, projectile classification, armor/shield bypass only for legendary capsule
 OK: 80 sound banks, 320 unique samples, sight axes and HUD exclusions
 OK: audio event names in compiled registry
+OK: alpha armor textures, AK UVs, muzzle and sight axes
+OK: 16 armor pieces, 7 modular guns, damage registrations and survival recipes
+OK: 5 Techguns effect textures, plasma renderer, attribution and client firing gate
+OK: exact muzzle helper and 4 Techguns source armor atlases
+OK: landing calculation and pre-shot rotation sync linked
+OK: exact legendary name, boss-only survival availability resources, separate model, ordinary ammo and recipes identical
+OK: six structure/pool/NBT chains, 12 loot tables, ingredient models and sound files
+OK: 32 atlases; every new face opaque

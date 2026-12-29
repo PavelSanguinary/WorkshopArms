@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "minecraft:iron_sword"
+  },
+  {
+   "item": "minecraft:chain"
+  },
+  {
+   "item": "minecraft:chain"
+  },
+  {
+   "item": "minecraft:redstone"
+  },
+  {
+   "item": "workshoparms:alloy"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:chain_sabre",
+  "count": 1
+ }
+}

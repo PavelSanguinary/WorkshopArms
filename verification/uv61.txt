@@ -1,0 +1,8 @@
+guard 38 228 6
+advanced 44 264 5
+marine 54 324 5
+terminator 64 384 5
+0 432 faces 17 colors
+1 426 faces 15 colors
+2 528 faces 16 colors
+3 642 faces 16 colors

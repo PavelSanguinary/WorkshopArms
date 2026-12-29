@@ -7,7 +7,7 @@ final class Trauma {
     static final String[] zones={"Голова","Туловище","Левая рука","Правая рука","Левая нога","Правая нога","Левая стопа","Правая стопа"};
     static final String[] wounds={"Порез","Прокол","Ушиб","Пулевое","Перелом","Ожог","Осколки"};
     static final String[] keys={"cut","pierce","bruise","bullet","fracture","burn","fragment"};
-    static final String[] armor={"fur","hide","bone","gambeson","mail","plate","light","heavy","tactical","assault","medic","engineer"};
+    static final String[] armor={"fur","hide","bone","gambeson","mail","plate","light","heavy","tactical","assault","medic","engineer","guard","advanced","marine","terminator"};
     static final String[] meds={"plantain","herbs","woodbrace","bandage","salve","tincture","splint","firstaid","painkiller","surgery","clot","stim","regen","nano"};
     static final String[] names={"Подорожник","Травяная повязка","Деревянная шина","Бинт","Мазь","Настойка","Шина","Аптечка","Обезболивающее","Меднабор","Гемостатик","Супер-шприц","Регенератор","Нанонабор"};
     static final String[] uses={"Порез или ушиб","Перевязка, лёгкие раны","Фиксация перелома","Остановить кровь","Ожог или ушиб","Ушиб или прокол","Лечить перелом","Раны мягких тканей","Временно снять боль","Глубокие раны","Остановить кровь","Все травмы зоны","Ускорить заживление","Полное лечение зоны"};
@@ -24,7 +24,8 @@ final class Trauma {
         v=Math.clamp(v,0,max);p.setProperty(k,""+v);return v;
     }
     static void configure(Properties p){
-        for(int i=0;i<armor.length;i++){
+        FallProtection.configure(p);
+        for(int i=0;i<Tech.FIRST;i++){
             for(int j=0;j<4;j++)config[offset(i)+j]=param(p,"armor."+armor[i]+"."+keys[j],base[i][j],100);
             config[offset(i)+4]=param(p,"armor."+armor[i]+".weightPercent",mass[i],50);
         }
@@ -52,6 +53,32 @@ final class Trauma {
             configure(p);
             if(!Files.exists(f)){Files.createDirectories(f.getParent());try(var out=Files.newOutputStream(f)){p.store(out,"Workshop Arms WA - server settings");}}
         }catch(Exception ex){configure(new Properties());System.getLogger("Workshop Arms").log(System.Logger.Level.ERROR,"Cannot load "+f,ex);}
+    }
+    static void clear(int[] d){Arrays.fill(d,0);}
+    static void clearZone(int[] d,int z){
+        if(z<0||z>=8)return;
+        Arrays.fill(d,z*STRIDE,(z+1)*STRIDE,0);
+        if(z==0)d[NAUSEA]=d[STRENGTH]=0;
+        for(int i=0;i<8;i++)if(damage(d,i)>0)return;
+        clear(d);
+    }
+    static boolean validEdit(int action,int z,int type,int severity){
+        return action>=0&&action<=3&&z>=0&&z<8&&type>=0&&type<=BLEED&&severity>=1&&severity<=100;
+    }
+    static void editWound(int[] d,int z,int type,int severity){
+        if(!validEdit(0,z,type,severity))return;
+        int a=z*STRIDE;
+        if(type==BLEED){
+            // Bleeding has no severity scalar: use seconds and ensure a supporting cut.
+            d[a+BLEED]=severity;
+            if(damage(d,z)==0)d[a]=severity;
+        }else{
+            d[a+type]=severity;
+        }
+        if(z==0){
+            if(damage(d,0)<35)d[NAUSEA]=d[STRENGTH]=0;
+            else headInjury(d,severity);
+        }
     }
     static int damage(int[] d,int z){
         int sum=0;for(int i=0;i<7;i++)sum+=d[z*10+i];return Math.min(100,sum);
@@ -86,7 +113,7 @@ final class Trauma {
         }
         return z;
     }
-    static boolean fits(int z,int set){return z<2||z>=4||set<6;}
+    static boolean fits(int z,int set){return z<2||z>=4||set<6||set>=Tech.FIRST;}
     static boolean can(int[] d,int z,int id){
         int a=z*10;
         if(id==3||id==10)return d[a+BLEED]>0;

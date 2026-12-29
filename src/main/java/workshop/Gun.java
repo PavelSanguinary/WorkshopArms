@@ -14,7 +14,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
 import static workshop.Workshop.*;
 
-final class Gun extends Item {
+class Gun extends Item {
     final int b,m,s;
     Gun(Properties p,int b,int m,int s){
         super(p);this.b=b;this.m=m;this.s=s;
@@ -33,7 +33,8 @@ final class Gun extends Item {
         return Math.clamp(st.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("rounds"),0,Math.max(Kit.from(st).cap(),Kit.CAP[b]*(1+m)));
     }
     private static final WeakHashMap<Player,Long> LOCK=new WeakHashMap<>();
-    private static void delay(Player p,int ticks){LOCK.put(p,p.level().getGameTime()+ticks);}
+    static boolean waiting(Player p){return Tech.locked(p.level().getGameTime(),LOCK.getOrDefault(p,0L));}
+    static void delay(Player p,int ticks){LOCK.put(p,p.level().getGameTime()+ticks);}
     @Override public void appendHoverText(ItemStack st,TooltipContext c,List<Component> t,TooltipFlag f){
         Kit k=Kit.from(st);
         t.add(Component.literal("§b"+CAL[b]+"   "+rounds(st)+"/"+k.cap()+"   §7"+Kit.LABEL[7][k.paint()]));
@@ -54,7 +55,7 @@ final class Gun extends Item {
         LAST_DRAW.put(p,now);
     }
     void trigger(Player p,ItemStack st,boolean loading,boolean aimed){
-        if(p.level().getGameTime()<LOCK.getOrDefault(p,0L))return;
+        if(waiting(p))return;
         if(p.level() instanceof ServerLevel world){
             Kit k=Kit.from(st);
             int n=rounds(st),type=Ammo.type(st);
@@ -64,9 +65,10 @@ final class Gun extends Item {
                 int add=free?cap-n:p.getInventory().clearOrCountMatchingItems(a->a.is(part(Ammo.key(b,type))),cap-n,new SimpleContainer(0));
                 if(add==0){delay(p,8);Combat.sound(p,p.position(),"empty"+family(k),.47f,1);info(p,"Нужны патроны "+CAL[b]);return;}
                 CustomData.update(DataComponents.CUSTOM_DATA,st,tag->tag.putInt("rounds",free?n:n+add));
-                delay(p,Health.reload(p,k));
-                Signal.send(p,Signal.RELOAD,Health.reload(p,k));
-                Combat.sound(p,p.position(),(n>0?"mag":"load")+family(k),.71f,1.08f-.055f*k.m());
+                int ticks=Math.max(1,Health.reload(p,k));
+                delay(p,ticks);
+                Signal.reload(p,ticks,k.code());
+                ReloadAudio.start(p,st,ticks,k);
                 info(p,"Заряжено "+(n+add)+"/"+cap);return;
             }
             if(!free)CustomData.update(DataComponents.CUSTOM_DATA,st,tag->tag.putInt("rounds",n-1));

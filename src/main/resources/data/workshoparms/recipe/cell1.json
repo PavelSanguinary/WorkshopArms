@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:cell0"
+  },
+  {
+   "item": "minecraft:diamond"
+  },
+  {
+   "item": "minecraft:redstone_block"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:cell1",
+  "count": 1
+ }
+}

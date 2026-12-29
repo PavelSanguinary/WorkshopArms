@@ -1,0 +1,6 @@
+energy_complex.nbt OK: 16385 blocks, 7 entities, 5 caches
+bio_lab.nbt OK: 16393 blocks, 7 entities, 5 caches
+research_center.nbt OK: 16394 blocks, 7 entities, 5 caches
+unknown_site.nbt OK: 16393 blocks, 7 entities, 5 caches
+robotic_complex.nbt OK: 16395 blocks, 7 entities, 5 caches
+military_bunker.nbt OK: 16399 blocks, 7 entities, 5 caches

@@ -4163,5 +4163,99 @@
   "sounds": [
    "workshoparms:thrust"
   ]
+ },
+ "tg_spectrum": {
+  "sounds": [
+   "workshoparms:tg/lasergun_shot_a",
+   "workshoparms:tg/lasergun_shot_b",
+   "workshoparms:tg/lasergun_shot_c"
+  ]
+ },
+ "tg_phoenix": {
+  "sounds": [
+   "workshoparms:tg/biogun_shot_a",
+   "workshoparms:tg/biogun_shot_b",
+   "workshoparms:tg/biogun_shot_c"
+  ]
+ },
+ "tg_resonance": {
+  "sounds": [
+   "workshoparms:tg/sonicshotgun_shot_a",
+   "workshoparms:tg/sonicshotgun_shot_b",
+   "workshoparms:tg/sonicshotgun_shot_c"
+  ]
+ },
+ "tg_railgun": {
+  "sounds": [
+   "workshoparms:tg/gaussrifle_shot_a",
+   "workshoparms:tg/gaussrifle_shot_b",
+   "workshoparms:tg/gaussrifle_shot_c"
+  ]
+ },
+ "tg_energy_mg": {
+  "sounds": [
+   "workshoparms:tg/laser_pistol_shot_a",
+   "workshoparms:tg/laser_pistol_shot_b"
+  ]
+ },
+ "tg_plasma_shotgun": {
+  "sounds": [
+   "workshoparms:tg/alienblaster_shot_a",
+   "workshoparms:tg/alienblaster_shot_b",
+   "workshoparms:tg/alienblaster_shot_c"
+  ]
+ },
+ "tg_emp": {
+  "sounds": [
+   "workshoparms:tg/teslagun_shot_a",
+   "workshoparms:tg/teslagun_shot_b",
+   "workshoparms:tg/teslagun_shot_c"
+  ]
+ },
+ "tg_windup": {
+  "sounds": [
+   "workshoparms:tg/gauss_rechamber_a",
+   "workshoparms:tg/gauss_rechamber_b",
+   "workshoparms:tg/gauss_rechamber_c"
+  ]
+ },
+ "tg_death_laser": {
+  "sounds": [
+   "workshoparms:tg/death/disintegrate"
+  ]
+ },
+ "tg_death_plasma": {
+  "sounds": [
+   "workshoparms:tg/death/biodeath"
+  ]
+ },
+ "drive_cut": {
+  "sounds": [
+   "workshoparms:chainsaw_hit_a",
+   "workshoparms:chainsaw_hit_b",
+   "workshoparms:chainsaw_hit_c"
+  ]
+ },
+ "drive_spin": {
+  "sounds": [
+   "workshoparms:chainsaw_swing_a",
+   "workshoparms:chainsaw_swing_b",
+   "workshoparms:chainsaw_swing_c"
+  ]
+ },
+ "sun_launch": {
+  "sounds": [
+   "workshoparms:sun/launch"
+  ]
+ },
+ "sun_blast": {
+  "sounds": [
+   "workshoparms:sun/blast"
+  ]
+ },
+ "sun_ash": {
+  "sounds": [
+   "workshoparms:sun/ash"
+  ]
  }
 }

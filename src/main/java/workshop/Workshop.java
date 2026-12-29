@@ -42,7 +42,12 @@ public class Workshop {
         }));
     }
     public Workshop(IEventBus bus){
-        MedicalGear.init(bus);Health.init();
+        Boss7.init(bus);Sun7.init(bus);ChainDrive.init();
+        part("tech_scrap","Технологический компонент");
+        for(int i=0;i<6;i++)part("relic_"+i,"Трофей • Особый компонент");
+        MedicalGear.init(bus);Health.init();EnergyRifle.init();DeathFx.init();ReloadAudio.init();
+        for(var ammo:TechAmmo.values())part(ammo.id,ammo.hint);
+        part("laser_recoil","Спектр • Энергопулемёт • +100% урона • +250% отдачи");
         Factory.init(bus);Gear.init();
         for(int b=0;b<3;b++){
             part("barrel"+b,"Урон "+Kit.DAMAGE[b]+" • Карабин "+Kit.RANGE[b]+" бл.");
@@ -77,8 +82,8 @@ public class Workshop {
                     if(tab==5){out.accept(TABLE.get());out.accept(GUIDE.get());}
                     PARTS.forEach((key,supplier)->{
                         Item item=supplier.get();
-                        int group=item instanceof Special?0:item instanceof MedicalGear||Gear.index(item)>=0?3:item instanceof Supply?4:
-                            key.startsWith("ammo")||key.startsWith("mag")||key.equals("charge")?2:
+                        int group=key.equals("sunfall")||item instanceof ChainDrive||item instanceof EnergyRifle||item instanceof Special?0:item instanceof MedicalGear||Gear.index(item)>=0?3:item instanceof Supply?4:
+                            key.equals("sun_core")||key.equals(Doom7.AMMO)||key.startsWith("ammo")||key.startsWith("mag")||key.equals("charge")?2:
                             item instanceof BlockItem||Arrays.asList(Factory.blanks).contains(key)?5:1;
                         if(tab==group)out.accept(item);
                     });

@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:tech_scrap"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "minecraft:comparator"
+  },
+  {
+   "item": "minecraft:diamond"
+  },
+  {
+   "item": "minecraft:echo_shard"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:core_resonance",
+  "count": 1
+ }
+}

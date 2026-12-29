@@ -10,7 +10,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** One cosmetic message per observer, regardless of distance or pellet count. */
+/** At most two authoritative ray endpoints per cosmetic message to nearby observers. */
 record ShotFx(int shooter,int kit,long shot,Vec3 start,Ray first,Ray second,boolean tracer) implements CustomPacketPayload {
     record Ray(Vec3 end,int state){
         static Ray of(ServerLevel level,Vec3 end,BlockHitResult block){
@@ -46,7 +46,10 @@ record ShotFx(int shooter,int kit,long shot,Vec3 start,Ray first,Ray second,bool
         r.playToClient(TYPE,codec,(s,c)->ShotView.receive(s));
     }
     static void send(ServerLevel level,Player p,Kit k,Vec3 start,Ray first,Ray second,boolean tracer){
-        var event=new ShotFx(p.getId(),k.code(),level.getGameTime(),start,first,second,tracer);
+        sendAt(level,p,k,start,first,second,tracer,level.getGameTime());
+    }
+    static void sendAt(ServerLevel level,Player p,Kit k,Vec3 start,Ray first,Ray second,boolean tracer,long launch){
+        var event=new ShotFx(p.getId(),k.code(),launch,start,first,second,tracer);
         for(var watcher:level.players()){
             Vec3 eye=watcher.getEyePosition();
             if(watcher==p||first.nearby(start,eye)||second!=null&&second.nearby(start,eye))

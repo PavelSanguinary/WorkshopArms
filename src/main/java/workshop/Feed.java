@@ -14,10 +14,32 @@ final class Feed {
     };
     static final float[] shell={.16f,.24f,.085f,.43f,.66f,.89f};
     static final float[] travel={4.6f,6.5f,3.5f,6.3f,6.45f,6.6f};
+    // Base reload duration in game ticks (20 ticks/second): compact, service, extended.
+    // Keep the existing stock/grip modifiers and let Health.reload apply medical/gear effects.
+    private static final int[][] reloadTicks={
+      {28,31,35}, // base carbine
+      {18,20,23}, // pistol
+      {24,26,29}, // SMG
+      {28,32,35}, // assault rifle
+      {32,36,39}, // precision rifle
+      {28,32,35}, // bullpup
+      {24,27,30}, // shotgun
+      {30,34,38}, // heavy receiver
+      {32,36,39}  // long rifle
+    };
     static int ticks(Kit k){
         int n=k.cap();
-        int base=n<=15?22+n*2/3:n<=30?32+(n-15)*2/3:n<=50?42+(n-30)*3/4:n<=100?57+(n-50)/2:82+(n-100)*2/5;
-        return base+switch(k.category()){case 1->-1;case 2->0;case 4,8->2;case 6,7->4;default->1;}
-            +k.s()-(k.grip()==2?2:0)+(k.feed()>=3?3:0);
+        int base=switch(k.feed()){
+            case 2->reloadTicks[k.category()][0];
+            case 0->reloadTicks[k.category()][1];
+            case 1->reloadTicks[k.category()][2];
+            case 3->42+Math.clamp((n-60)/5,0,6);
+            case 4->55;
+            default->62+Math.clamp((n-150)/10,0,5);
+        };
+        return base+k.s()-(k.grip()==2?2:0);
+    }
+    static int remaining(int duration,long started,long now){
+        return duration-(int)Math.clamp(now-started,0,duration);
     }
 }

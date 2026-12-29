@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "workshoparms:alloy"
+  },
+  {
+   "item": "minecraft:ender_pearl"
+  },
+  {
+   "item": "minecraft:redstone_block"
+  }
+ ],
+ "result": {
+  "id": "workshoparms:ammo_emp",
+  "count": 3
+ }
+}

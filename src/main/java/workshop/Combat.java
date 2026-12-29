@@ -68,7 +68,7 @@ final class Combat extends Item {
         var prior=turns.get(p);
         Style style=b.style();
         int variant=prior==null||heavy?0:Moves.step(style,prior.variant,
-            p.tickCount-prior.start-prior.style.duration(prior.heavy),
+            p.tickCount-prior.start-prior.style.duration(prior.heavy)-prior.extra,
             !prior.heavy&&!prior.cancelled&&prior.weapon==p.getMainHandItem()&&prior.slot==p.getInventory().selected&&prior.build==b.snapshot());
         Turn turn=new Turn(p,style,heavy,variant,b.snapshot());
         turns.put(p,turn);
@@ -116,12 +116,12 @@ final class Combat extends Item {
                sound==SoundType.METAL||sound==SoundType.ANVIL||sound==SoundType.COPPER?"metal":"stone";
     }
     static void resolve(Player p,Turn turn){
-        Level l=p.level();Vec3 start=p.getEyePosition();
-        var block=l.clip(new ClipContext(start,start.add(p.getLookAngle().scale(p.entityInteractionRange())),
+        Level l=p.level();Vec3 start=p.getEyePosition(),look=p.getLookAngle();
+        double range=p.entityInteractionRange();
+        var block=l.clip(new ClipContext(start,start.add(look.scale(range)),
              ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
         Vec3 end=block.getLocation();
-        var hit=Body.trace(p,start,end,
-             x->x!=p&&x.isPickable()&&!x.isSpectator()&&!p.isPassengerOfSameVehicle(x),.08f);
+        var hit=MeleeSweep.trace(p,start,look,range,turn.style);
         if(hit!=null&&p.canInteractWithEntity(hit.getEntity(),0)&&
            (!(hit.getEntity() instanceof Player other)||p.canHarmPlayer(other))){
             resolving.set(p);
@@ -159,7 +159,7 @@ final class Combat extends Item {
     @Override public void inventoryTick(ItemStack st,Level l,Entity e,int slot,boolean selected){
         if(!selected||l.isClientSide||!(e instanceof Player)||!st.is(Workshop.MELEE.get()))return;
         var data=st.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY);
-        if(data.contains("balance35"))return;
+        if(data.contains("balance36"))return;
         var fresh=Blade.read(st).create().get(DataComponents.ATTRIBUTE_MODIFIERS);
         var existing=st.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY);
         var builder=net.minecraft.world.item.component.ItemAttributeModifiers.builder();
@@ -170,7 +170,7 @@ final class Combat extends Item {
         }
         for(var entry:fresh.modifiers())builder.add(entry.attribute(),entry.modifier(),entry.slot());
         st.set(DataComponents.ATTRIBUTE_MODIFIERS,builder.build());
-        CustomData.update(DataComponents.CUSTOM_DATA,st,tag->tag.putBoolean("balance35",true));
+        CustomData.update(DataComponents.CUSTOM_DATA,st,tag->{tag.putBoolean("balance35",true);tag.putBoolean("balance36",true);});
     }
     Combat(Properties p){super(p);}
     @Override public void appendHoverText(ItemStack st,TooltipContext c,List<Component> lines,TooltipFlag f){

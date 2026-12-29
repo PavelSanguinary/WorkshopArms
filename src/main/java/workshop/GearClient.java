@@ -26,7 +26,7 @@ final class GearClient extends Screen{
         var local=NeoForge.EVENT_BUS;
         local.addListener((ClientPlayerNetworkEvent.LoggingOut e)->{states.clear();pressed=false;});
         local.addListener((ItemTooltipEvent e)->{
-            if(e.getItemStack().getItem() instanceof MedicalGear g&&Minecraft.getInstance().player!=null)
+            if(e.getItemStack().getItem() instanceof MedicalGear g&&g.set<Tech.FIRST&&Minecraft.getInstance().player!=null)
                 e.getToolTip().add(Component.literal(MedicalGear.full(Minecraft.getInstance().player)==g.set?"§aАктивен • 4/4":"§7Неактивен • нужен весь комплект"));
             if(Gear.index(e.getItemStack().getItem())>=0)e.getToolTip().add(Component.literal("§bK • установить и зарядить"));
         });
@@ -76,7 +76,7 @@ final class GearClient extends Screen{
             }
         }
         int f=MedicalGear.full(p);
-        g.drawString(font,f<0?"Бонус неактивен • собери 4 части":"4/4  •  "+Sets.line(f)+(Sets.extra(f)<0?"":"   /   "+Sets.line(Sets.extra(f))),x+9,y+164,0xff94e6b9);
+        g.drawString(font,f>=Tech.FIRST?"4/4  •  Зональная защита":f<0?"Бонус неактивен • собери 4 части":"4/4  •  "+Sets.line(f)+(Sets.extra(f)<0?"":"   /   "+Sets.line(Sets.extra(f))),x+9,y+164,0xff94e6b9);
         g.drawString(font,"Зарядка  +25% за 1 красную пыль",x+9,y+180,0xffefba73);
         g.drawString(font,"Пробел • взлёт    Shift • без тяги вперёд",x+9,y+194,0xffadc4cd);
     }

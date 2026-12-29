@@ -1,0 +1,92 @@
+{
+  "assault_attack": {
+    "sounds": [
+      "waboss:assault_attack"
+    ]
+  },
+  "assault_hurt": {
+    "sounds": [
+      "waboss:assault_hurt"
+    ]
+  },
+  "assault_death": {
+    "sounds": [
+      "waboss:assault_death"
+    ]
+  },
+  "robot_attack": {
+    "sounds": [
+      "waboss:robot_attack"
+    ]
+  },
+  "robot_hurt": {
+    "sounds": [
+      "waboss:robot_hurt"
+    ]
+  },
+  "robot_death": {
+    "sounds": [
+      "waboss:robot_death"
+    ]
+  },
+  "mutant_attack": {
+    "sounds": [
+      "waboss:mutant_attack"
+    ]
+  },
+  "mutant_hurt": {
+    "sounds": [
+      "waboss:mutant_hurt"
+    ]
+  },
+  "mutant_death": {
+    "sounds": [
+      "waboss:mutant_death"
+    ]
+  },
+  "reactor_attack": {
+    "sounds": [
+      "waboss:reactor_attack"
+    ]
+  },
+  "reactor_hurt": {
+    "sounds": [
+      "waboss:reactor_hurt"
+    ]
+  },
+  "reactor_death": {
+    "sounds": [
+      "waboss:reactor_death"
+    ]
+  },
+  "commander_attack": {
+    "sounds": [
+      "waboss:commander_attack"
+    ]
+  },
+  "commander_hurt": {
+    "sounds": [
+      "waboss:commander_hurt"
+    ]
+  },
+  "commander_death": {
+    "sounds": [
+      "waboss:commander_death"
+    ]
+  },
+  "signal_attack": {
+    "sounds": [
+      "waboss:signal_attack"
+    ]
+  },
+  "signal_hurt": {
+    "sounds": [
+      "waboss:signal_hurt"
+    ]
+  },
+  "signal_death": {
+    "sounds": [
+      "waboss:signal_death"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+{"textures":{"ak":"workshoparms:block/ak","particle":"workshoparms:block/ak"},"elements":[
+{"from":[1.49,2.42,6.975],"to":[3.56,7.56,9.025],"faces":{"north":{"texture":"#ak","uv":[8,4,9.0625,6.5625]},"south":{"texture":"#ak","uv":[8,4,9.0625,6.5625]},"east":{"texture":"#ak","uv":[8,4,9,6.5625]},"west":{"texture":"#ak","uv":[8,4,9,6.5625]},"up":{"texture":"#ak","uv":[8,4,9.0625,5]},"down":{"texture":"#ak","uv":[8,4,9.0625,5]}},"rotation":{"origin":[2.525,4.99,8],"axis":"z","angle":-22.5}}]}

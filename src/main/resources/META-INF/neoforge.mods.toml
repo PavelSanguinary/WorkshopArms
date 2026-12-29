@@ -1,9 +1,9 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="MIT (code), CC BY-SA 3.0 (audio)"
+license="MIT (code), CC BY-SA 3.0 (legacy samples), Techguns assets (private use, see TECHGUNS_NOTICE.md)"
 [[mods]]
 modId="workshoparms"
-version="3.6.2-WA"
+version="4.0.0-alpha.7.1"
 displayName="Мастерская • Workshop Arms"
 authors="Workshop Arms"
 description='''Мастерская огнестрельного и ближнего оружия.'''
